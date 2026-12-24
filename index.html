@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập trắc nghiệm Tin học 7 (Bài 1 – Bài 7)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              primary: '#2563eb',
+              dark: '#1e3a8a',
+              soft: '#eff6ff',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #f0f7ff 0%, #f8fafc 50%, #eef2ff 100%);
+      min-height: 100vh;
+    }
+    .card-shadow {
+      box-shadow: 0 4px 20px -2px rgba(30, 58, 138, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+    }
+    .option-btn {
+      transition: all 0.16s ease;
+    }
+    .option-btn:hover {
+      border-color: #60a5fa;
+      background-color: #f8fbff;
+    }
+    .option-selected {
+      border-color: #2563eb !important;
+      background-color: #eff6ff !important;
+      color: #1e3a8a !important;
+      box-shadow: 0 0 0 1px #2563eb inset;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-blue-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="app.goHome()">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-sky-500 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+          T7
+        </div>
+        <div>
+          <h1 class="font-bold text-brand-dark text-sm sm:text-base leading-tight">Ôn tập Tin học 7</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500">150 câu hỏi • Bài 1 đến Bài 7</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Timer (only visible during quiz) -->
+        <div id="header-timer" class="hidden items-center gap-1.5 bg-blue-50 text-brand-dark border border-blue-200 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold">
+          <svg class="w-4 h-4 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span id="timer-display">00:00</span>
+        </div>
+
+        <button id="btn-back-home" onclick="app.confirmExitQuiz()" class="hidden text-xs sm:text-sm font-semibold text-slate-600 hover:text-brand-primary bg-slate-100 hover:bg-blue-50 px-3 py-1.5 rounded-xl transition-all">
+          Trang chủ
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- 1. MÀN HÌNH CHÍNH (HOME) -->
+    <section id="view-home" class="fade-in space-y-6">
+      <!-- Hero & Start Card -->
+      <div class="bg-white rounded-3xl p-6 sm:p-10 card-shadow border border-blue-100/80 relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-blue-50/80 pointer-events-none"></div>
+        <div class="absolute -left-10 -bottom-10 w-36 h-36 rounded-full bg-sky-50/80 pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-2xl mx-auto text-center">
+          <span class="inline-flex items-center gap-1.5 bg-blue-50 text-brand-primary border border-blue-100 text-xs font-bold px-3 py-1 rounded-full mb-4">
+            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+            Ngân hàng 150 câu • Biết – Hiểu – Vận dụng
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-dark tracking-tight leading-tight">
+            Hệ thống ôn tập trắc nghiệm Tin học 7
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+            Mỗi lần làm sẽ tự động sinh đề mới không trùng lặp, hoán đổi ngẫu nhiên thứ tự đáp án A, B, C, D và chấm điểm chi tiết theo 3 mức độ nhận thức.
+          </p>
+
+          <!-- Start Control Box (Dropdown + Button) -->
+          <div class="mt-7 bg-blue-50/60 border border-blue-100 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-xl mx-auto">
+            <div class="flex-1 text-left">
+              <label for="lesson-select" class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark mb-1.5">
+                Chọn phạm vi làm đề
+              </label>
+              <select
+                id="lesson-select"
+                class="w-full bg-white border border-blue-200 text-slate-800 font-semibold text-sm rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-brand-primary cursor-pointer"
+              >
+                <option value="all">Tất cả 7 bài (Đề tổng hợp 40 câu)</option>
+                <option value="1">Bài 1: Thiết bị vào – ra (21 câu)</option>
+                <option value="2">Bài 2: Phần mềm máy tính (21 câu)</option>
+                <option value="3">Bài 3: Quản lí dữ liệu trong máy tính (21 câu)</option>
+                <option value="4">Bài 4: Mạng xã hội và kênh trao đổi thông tin (21 câu)</option>
+                <option value="5">Bài 5: Ứng xử trên mạng (22 câu)</option>
+                <option value="6">Bài 6: Làm quen với phần mềm bảng tính (22 câu)</option>
+                <option value="7">Bài 7: Tính toán tự động trên bảng tính (22 câu)</option>
+              </select>
+            </div>
+            <button
+              onclick="app.startNewQuiz()"
+              class="sm:self-end bg-brand-primary hover:bg-blue-700 active:scale-[0.98] text-white font-bold px-6 py-2.5 sm:py-3 rounded-xl shadow-md shadow-blue-200 transition-all whitespace-nowrap"
+            >
+              Bắt đầu làm đề
+            </button>
+          </div>
+          <p class="text-xs text-slate-500 mt-3">
+            Đã tạo &amp; lưu: <strong id="home-attempt-count" class="text-brand-dark">0</strong> đợt làm bài trên trình duyệt này.
+          </p>
+        </div>
+      </div>
+
+      <!-- History Card -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 card-shadow border border-slate-100">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+          <div>
+            <h3 class="text-lg font-bold text-brand-dark">Lịch sử làm bài</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Nhấn "Xem lại bài làm" để kiểm tra chi tiết từng câu và lọc các câu làm sai.</p>
+          </div>
+          <button
+            onclick="app.confirmClearHistory()"
+            class="text-xs font-semibold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 px-3 py-1.5 rounded-lg transition-all"
+          >
+            Xóa lịch sử
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[640px]">
+            <thead>
+              <tr class="text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-100 bg-slate-50/70">
+                <th class="py-3 px-4 rounded-l-xl">Đợt làm</th>
+                <th class="py-3 px-4">Phạm vi</th>
+                <th class="py-3 px-4">Ngày giờ</th>
+                <th class="py-3 px-4 text-center">Thời gian</th>
+                <th class="py-3 px-4 text-center">Kết quả</th>
+                <th class="py-3 px-4 text-center">Điểm (Hệ 10)</th>
+                <th class="py-3 px-4 text-right rounded-r-xl">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="history-table-body" class="divide-y divide-slate-100 text-sm">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+        <div id="history-empty-state" class="hidden py-10 text-center text-slate-400 text-sm">
+          Chưa có lịch sử làm bài. Hãy chọn phạm vi và nhấn <strong>Bắt đầu làm đề</strong> để luyện tập ngay!
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MÀN HÌNH LÀM BÀI (QUIZ) -->
+    <section id="view-quiz" class="hidden fade-in">
+      <div class="flex flex-col lg:flex-row gap-6 items-start">
+        <!-- Left on Desktop: Quick Navigator (Sticky left sidebar, 272px wide) -->
+        <aside class="w-full lg:w-[272px] shrink-0 lg:sticky lg:top-20 order-1">
+          <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-100 lg:max-h-[calc(100vh-6rem)] flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-brand-dark text-sm">Bảng điều hướng</h3>
+              <span class="text-xs font-semibold text-brand-primary bg-blue-50 px-2.5 py-0.5 rounded-full">
+                Đã làm: <span id="nav-answered-count">0</span> / <span id="nav-total-count">40</span>
+              </span>
+            </div>
+            <div id="question-nav-grid" class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-5 gap-2 overflow-y-auto custom-scrollbar py-1 pr-1">
+              <!-- Populated by JS -->
+            </div>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mt-4 pt-3 border-t border-slate-100 text-xs text-slate-600">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded bg-brand-primary inline-block"></span>
+                Đã làm
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded bg-white border border-slate-300 inline-block"></span>
+                Chưa làm
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded bg-white border-2 border-brand-primary ring-2 ring-blue-100 inline-block"></span>
+                Đang xem
+              </div>
+            </div>
+            <button onclick="app.confirmSubmit()" class="mt-4 w-full bg-brand-primary hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-sm shadow-sm transition-all">
+              Nộp bài &amp; Chấm điểm
+            </button>
+          </div>
+        </aside>
+
+        <!-- Right on Desktop: Progress & Question List -->
+        <div class="w-full flex-1 min-w-0 space-y-4 order-2">
+          <!-- Progress Bar Card -->
+          <div class="bg-white rounded-2xl p-4 sm:p-5 card-shadow border border-slate-100">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-sm mb-2">
+              <span class="font-bold text-brand-dark" id="quiz-title-label">Đề ôn tập #1</span>
+              <span class="font-semibold text-brand-primary">Đã trả lời: <span id="answered-count">0</span>/<span id="quiz-total-count">40</span> câu</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div id="progress-bar" class="h-full bg-gradient-to-r from-brand-primary to-sky-400 transition-all duration-300 rounded-full" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Questions Container -->
+          <div id="questions-container" class="space-y-4">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Bottom Submit Button -->
+          <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-slate-600">
+              Bạn đã hoàn thành <strong id="bottom-answered-count" class="text-brand-dark">0</strong> / <span id="bottom-total-count">40</span> câu hỏi.
+            </p>
+            <button onclick="app.confirmSubmit()" class="w-full sm:w-auto bg-brand-primary hover:bg-blue-700 text-white font-bold px-8 py-3 rounded-xl shadow-md transition-all">
+              Nộp bài &amp; Chấm điểm
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MÀN HÌNH KẾT QUẢ (RESULT) -->
+    <section id="view-result" class="hidden fade-in">
+      <div class="flex flex-col lg:flex-row gap-6 items-start">
+        <!-- Left on Desktop: Review Navigator (Sticky left sidebar, 272px wide) -->
+        <aside class="w-full lg:w-[272px] shrink-0 lg:sticky lg:top-20 order-1">
+          <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-100 lg:max-h-[calc(100vh-6rem)] flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-brand-dark text-sm">Bảng câu hỏi kết quả</h3>
+              <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">
+                Đúng: <span id="review-nav-correct">0</span>/<span id="review-nav-total">40</span>
+              </span>
+            </div>
+            <div id="review-nav-grid" class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-5 gap-2 overflow-y-auto custom-scrollbar py-1 pr-1">
+              <!-- Populated by JS -->
+            </div>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mt-4 pt-3 border-t border-slate-100 text-xs text-slate-600">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block"></span>
+                Đúng
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded bg-rose-500 inline-block"></span>
+                Sai / Bỏ trống
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded bg-white border-2 border-brand-primary ring-2 ring-blue-100 inline-block"></span>
+                Đang xem
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right on Desktop: Score Overview & Detailed Review -->
+        <div class="w-full flex-1 min-w-0 space-y-6 order-2">
+          <!-- Score Overview Card -->
+          <div class="bg-white rounded-2xl p-6 sm:p-8 card-shadow border border-slate-100 text-center relative overflow-hidden">
+            <span class="inline-block bg-blue-50 text-brand-primary text-xs font-bold px-3 py-1 rounded-full mb-3 uppercase tracking-wider" id="result-quiz-label">
+              Kết quả Đề #1
+            </span>
+            <div class="flex flex-col items-center justify-center my-2">
+              <div class="text-5xl sm:text-6xl font-extrabold text-brand-dark" id="result-score">0.0</div>
+              <p class="text-sm font-medium text-slate-500 mt-1">Điểm trên thang 10</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mt-6">
+              <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-3">
+                <div class="text-xl font-bold text-emerald-700" id="result-correct">0</div>
+                <div class="text-xs text-emerald-600 font-medium">Câu đúng</div>
+              </div>
+              <div class="bg-rose-50 border border-rose-100 rounded-xl p-3">
+                <div class="text-xl font-bold text-rose-700" id="result-wrong">0</div>
+                <div class="text-xs text-rose-600 font-medium">Câu sai / Bỏ trống</div>
+              </div>
+              <div class="bg-blue-50 border border-blue-100 rounded-xl p-3">
+                <div class="text-xl font-bold text-brand-dark" id="result-time">00:00</div>
+                <div class="text-xs text-brand-primary font-medium">Thời gian</div>
+              </div>
+            </div>
+
+            <!-- Level Breakdown -->
+            <div class="max-w-2xl mx-auto mt-8 pt-6 border-t border-slate-100 text-left">
+              <h4 class="text-sm font-bold text-brand-dark mb-4 text-center">Thống kê chi tiết theo mức độ nhận thức</h4>
+              <div id="result-level-stats" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mt-8">
+              <button onclick="app.startNewQuiz()" class="bg-brand-primary hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl shadow-md transition-all">
+                Làm đề mới khác (không trùng đề cũ)
+              </button>
+              <button onclick="app.goHome()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-6 py-3 rounded-xl transition-all">
+                Về trang chủ
+              </button>
+            </div>
+          </div>
+
+          <!-- Detailed Review -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 card-shadow border border-slate-100">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
+              <div>
+                <h3 class="text-lg font-bold text-brand-dark" id="review-heading-label">Xem lại chi tiết câu hỏi</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Màu xanh là đáp án đúng, màu đỏ là đáp án bạn chọn sai.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  id="btn-filter-all"
+                  onclick="app.setReviewFilter('all')"
+                  class="px-4 py-2 rounded-xl text-xs font-bold border border-brand-primary bg-brand-primary text-white transition-all shadow-sm"
+                >
+                  Tất cả câu hỏi (<span id="filter-all-count">0</span>)
+                </button>
+                <button
+                  id="btn-filter-wrong"
+                  onclick="app.setReviewFilter('wrong')"
+                  class="px-4 py-2 rounded-xl text-xs font-bold border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition-all"
+                >
+                  Hiển thị nhanh câu làm sai (<span id="filter-wrong-count">0</span>)
+                </button>
+              </div>
+            </div>
+            <div id="review-container" class="space-y-4">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CUSTOM MODAL (NO alert/confirm) -->
+  <div id="app-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 card-shadow border border-slate-100 fade-in">
+      <h3 id="modal-title" class="text-lg font-bold text-brand-dark">Xác nhận</h3>
+      <p id="modal-message" class="text-sm text-slate-600 mt-2 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2.5 mt-6">
+        <button id="modal-cancel-btn" onclick="app.closeModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-all">
+          Hủy
+        </button>
+        <button id="modal-confirm-btn" class="px-5 py-2 rounded-xl text-sm font-bold text-white bg-brand-primary hover:bg-blue-700 transition-all">
+          Đồng ý
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LESSON_NAMES = {
+      1: 'Bài 1: Thiết bị vào – ra',
+      2: 'Bài 2: Phần mềm máy tính',
+      3: 'Bài 3: Quản lí dữ liệu',
+      4: 'Bài 4: Mạng xã hội',
+      5: 'Bài 5: Ứng xử trên mạng',
+      6: 'Bài 6: Làm quen bảng tính',
+      7: 'Bài 7: Tính toán tự động'
+    };
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    const STORAGE_KEY = 'tin7_quiz_history_v2';
+
+    // NGÂN HÀNG 150 CÂU HỎI TIN HỌC 7 (BÀI 1 - BÀI 7)
+    // a: index đáp án đúng ban đầu (0=A, 1=B, 2=C, 3=D)
+    const QUESTION_BANK = [
+      // ==================== BÀI 1 (1-21) ====================
+      { id: 1, lesson: 1, level: 'Biết', q: 'Thiết bị vào có chức năng chính là gì?', opts: ['Hiển thị thông tin ra bên ngoài.', 'Nhập dữ liệu, thông tin và các lệnh điều khiển từ người dùng vào máy tính.', 'Lưu trữ dữ liệu lâu dài.', 'In tài liệu ra giấy.'], a: 1 },
+      { id: 2, lesson: 1, level: 'Biết', q: 'Thiết bị nào sau đây là thiết bị vào?', opts: ['Màn hình.', 'Máy in.', 'Bàn phím.', 'Loa.'], a: 2 },
+      { id: 3, lesson: 1, level: 'Biết', q: 'Thiết bị ra dùng để làm gì?', opts: ['Thu nhận âm thanh từ người dùng.', 'Hiển thị, xuất hoặc truyền thông tin đã được máy tính xử lý ra bên ngoài.', 'Điều khiển con trỏ chuột trên màn hình.', 'Quét hình ảnh từ giấy vào máy tính.'], a: 1 },
+      { id: 4, lesson: 1, level: 'Biết', q: 'Thiết bị nào dưới đây là thiết bị ra?', opts: ['Chuột.', 'Micro.', 'Máy quét (Scanner).', 'Máy chiếu.'], a: 3 },
+      { id: 5, lesson: 1, level: 'Biết', q: 'Thiết bị nào sau đây có chức năng thu nhận hình ảnh, quay video đưa vào máy tính?', opts: ['Webcam.', 'Màn hình.', 'Loa.', 'Tai nghe không micro.'], a: 0 },
+      { id: 6, lesson: 1, level: 'Biết', q: 'Để giữ an toàn cho máy tính, ta nên sử dụng nút lệnh nào để tắt máy đúng cách?', opts: ['Restart.', 'Sleep.', 'Shutdown.', 'Sign out.'], a: 2 },
+      { id: 7, lesson: 1, level: 'Biết', q: 'Nhóm thiết bị nào sau đây chỉ gồm các thiết bị ra?', opts: ['Màn hình, loa, máy in.', 'Bàn phím, chuột, webcam.', 'Micro, tai nghe, máy chiếu.', 'Máy quét, bàn phím, màn hình.'], a: 0 },
+      { id: 8, lesson: 1, level: 'Hiểu', q: 'Tại sao màn hình cảm ứng lại được gọi là thiết bị vào – ra kết hợp?', opts: ['Vì nó có thể cắm vào nhiều loại máy tính khác nhau.', 'Vì nó vừa hiển thị thông tin (ra) vừa nhận thao tác chạm điều khiển từ người dùng (vào).', 'Vì nó dùng được cả pin và điện trực tiếp.', 'Vì nó có kích thước lớn hơn màn hình thường.'], a: 1 },
+      { id: 9, lesson: 1, level: 'Hiểu', q: 'Trong các thiết bị sau, thiết bị nào đóng vai trò vừa là thiết bị vào, vừa là thiết bị ra?', opts: ['Chuột máy tính.', 'Máy in văn phòng.', 'Tai nghe có kèm micro.', 'Loa Bluetooth.'], a: 2 },
+      { id: 10, lesson: 1, level: 'Hiểu', q: 'Vì sao không nên đặt máy tính ở nơi có ánh nắng trực tiếp hoặc độ ẩm cao?', opts: ['Làm giảm tốc độ gõ bàn phím.', 'Dễ gây hư hỏng linh kiện phần cứng và mất an toàn về điện.', 'Làm thay đổi nội dung các tệp tin.', 'Làm máy tính không kết nối được chuột.'], a: 1 },
+      { id: 11, lesson: 1, level: 'Hiểu', q: 'Hành động nào sau đây giúp đảm bảo an toàn về điện khi sử dụng máy tính?', opts: ['Rút phích cắm đột ngột khi máy đang chạy.', 'Cắm điện chắc chắn, kiểm tra dây nguồn không bị đứt, hở hay ẩm ướt.', 'Vừa dùng tay ướt vừa cắm dây nguồn.', 'Để dây nguồn ở nơi thường xuyên bị giẫm đạp.'], a: 1 },
+      { id: 12, lesson: 1, level: 'Hiểu', q: 'Việc vệ sinh định kỳ các bộ phận như bàn phím, màn hình, quạt tản nhiệt có tác dụng gì?', opts: ['Làm máy tính tự động cài thêm phần mềm mới.', 'Giúp máy hoạt động ổn định, tản nhiệt tốt và bảo vệ phần cứng.', 'Tăng dung lượng lưu trữ của ổ cứng.', 'Giúp màn hình tự biến thành màn hình cảm ứng.'], a: 1 },
+      { id: 13, lesson: 1, level: 'Hiểu', q: 'Nếu máy quét (scanner) được kết nối với máy tính, nó giúp người dùng thực hiện công việc gì?', opts: ['In văn bản từ máy tính ra giấy.', 'Đưa hình ảnh, tài liệu từ giấy vào máy tính dưới dạng dữ liệu số.', 'Phát nhạc từ máy tính ra bên ngoài.', 'Hiển thị bài thuyết trình lên tường.'], a: 1 },
+      { id: 14, lesson: 1, level: 'Hiểu', q: 'Sự khác biệt cơ bản giữa thiết bị vào và thiết bị ra là gì?', opts: ['Thiết bị vào chỉ dùng dây, thiết bị ra không dùng dây.', 'Thiết bị vào đưa thông tin vào máy tính; thiết bị ra đưa thông tin từ máy tính ra cho người dùng.', 'Thiết bị vào luôn đắt tiền hơn thiết bị ra.', 'Thiết bị vào chỉ dùng cho máy tính xách tay.'], a: 1 },
+      { id: 15, lesson: 1, level: 'Vận dụng', q: 'Minh muốn ghi âm một bài thơ do mình đọc để gửi cho giáo viên qua máy tính. Em nên tư vấn Minh sử dụng thiết bị nào?', opts: ['Loa.', 'Máy chiếu.', 'Micro.', 'Máy in.'], a: 2 },
+      { id: 16, lesson: 1, level: 'Vận dụng', q: 'Khi học trực tuyến trên máy tính để bàn, bạn Lan muốn vừa nghe được tiếng cô giáo giảng bài vừa phát biểu ý kiến được. Lan cần chuẩn bị thiết bị nào cho gọn nhẹ nhất?', opts: ['Chỉ cần loa ngoài.', 'Tai nghe có micro.', 'Máy quét và bàn phím.', 'Chỉ cần webcam.'], a: 1 },
+      { id: 17, lesson: 1, level: 'Vận dụng', q: 'Trong lúc sử dụng máy tính ở phòng thực hành, em vô tình làm đổ một ít nước gần bàn phím. Cách xử lý an toàn và đúng đắn nhất là gì?', opts: ['Tiếp tục gõ bàn phím để xem có bị hỏng không.', 'Tắt máy đúng cách, ngắt nguồn điện, lau khô nước và báo cho giáo viên.', 'Dùng máy sấy tóc nhiệt độ cao sấy sát vào bàn phím khi máy đang bật.', 'Không nói cho ai biết và chuyển sang máy khác.'], a: 1 },
+      { id: 18, lesson: 1, level: 'Vận dụng', q: 'Thầy giáo muốn trình chiếu bài giảng PowerPoint trên bảng lớn cho cả lớp 40 học sinh cùng quan sát. Thiết bị ra phù hợp nhất cần kết nối với máy tính là:', opts: ['Máy in.', 'Máy chiếu.', 'Tai nghe.', 'Máy quét.'], a: 1 },
+      { id: 19, lesson: 1, level: 'Vận dụng', q: 'Bố của An muốn số hóa các bức ảnh gia đình cũ đã in trên giấy để lưu giữ trong máy tính. Bố An nên sử dụng thiết bị nào?', opts: ['Máy in.', 'Máy chiếu.', 'Máy quét (scanner).', 'Loa.'], a: 2 },
+      { id: 20, lesson: 1, level: 'Vận dụng', q: 'Khi hết giờ thực hành, thay vì nhấn Shutdown, một bạn học sinh đã nhấn giữ nút nguồn trên thùng máy để tắt điện ngay lập tức. Hậu quả dễ xảy ra nhất là gì?', opts: ['Màn hình sáng hơn vào lần sau.', 'Dễ gây lỗi phần cứng và mất dữ liệu đang làm việc.', 'Máy tính chạy nhanh hơn.', 'Không có bất kỳ ảnh hưởng nào.'], a: 1 },
+      { id: 21, lesson: 1, level: 'Vận dụng', q: 'Tại một quán ăn, khách hàng chọn món trực tiếp bằng cách chạm vào hình ảnh trên màn hình quầy gọi món và sau đó quầy in hóa đơn thanh toán. Thiết bị nào đóng vai trò là thiết bị vào – ra kết hợp và thiết bị ra trong tình huống này?', opts: ['Màn hình cảm ứng (vào – ra kết hợp) và máy in hóa đơn (ra).', 'Bàn phím (vào – ra kết hợp) và màn hình (ra).', 'Máy quét mã vạch (vào – ra kết hợp) và loa (ra).', 'Chuột (vào – ra kết hợp) và máy in (ra).'], a: 0 },
+
+      // ==================== BÀI 2 (22-42) ====================
+      { id: 22, lesson: 2, level: 'Biết', q: 'Phần mềm nào sau đây là hệ điều hành trên máy tính?', opts: ['Microsoft Word.', 'Windows.', 'Google Chrome.', 'Paint.'], a: 1 },
+      { id: 23, lesson: 2, level: 'Biết', q: 'Hệ điều hành phổ biến trên điện thoại thông minh và máy tính bảng là gì?', opts: ['iOS và Android.', 'Windows và Linux.', 'Word và Excel.', 'Chrome và Edge.'], a: 0 },
+      { id: 24, lesson: 2, level: 'Biết', q: 'Phần mềm giúp người dùng thực hiện những công việc cụ thể như soạn thảo văn bản, chỉnh sửa ảnh, duyệt web được gọi là:', opts: ['Phần mềm hệ thống.', 'Hệ điều hành.', 'Phần mềm ứng dụng.', 'Thiết bị phần cứng.'], a: 2 },
+      { id: 25, lesson: 2, level: 'Biết', q: 'Phần mở rộng (phần đuôi) của tệp tin nằm ở vị trí nào trong tên tệp?', opts: ['Trước dấu chấm đầu tiên.', 'Sau dấu chấm cuối cùng.', 'Giữa hai dấu gạch ngang.', 'Ở đầu tên tệp.'], a: 1 },
+      { id: 26, lesson: 2, level: 'Biết', q: 'Tệp tin có phần mở rộng .docx thường là loại tệp gì?', opts: ['Tệp âm thanh.', 'Tệp hình ảnh.', 'Tệp văn bản của Microsoft Word.', 'Tệp chương trình.'], a: 2 },
+      { id: 27, lesson: 2, level: 'Biết', q: 'Tệp tin có phần mở rộng .mp3 thuộc loại tệp nào?', opts: ['Tệp âm thanh.', 'Tệp văn bản.', 'Tệp hình ảnh.', 'Tệp bảng tính.'], a: 0 },
+      { id: 28, lesson: 2, level: 'Biết', q: 'Chức năng chính của hệ điều hành là gì?', opts: ['Chỉ dùng để chơi trò chơi điện tử.', 'Quản lí thiết bị phần cứng, dữ liệu và cung cấp môi trường giao diện để chạy phần mềm ứng dụng.', 'Chỉ dùng để vẽ tranh.', 'Thay thế hoàn toàn cho bàn phím và chuột.'], a: 1 },
+      { id: 29, lesson: 2, level: 'Hiểu', q: 'Vì sao hệ điều hành cần phải có trên mỗi máy tính?', opts: ['Nếu không có hệ điều hành, máy tính không thể hoạt động và không chạy được các phần mềm ứng dụng.', 'Vì hệ điều hành dùng để gõ văn bản nhanh hơn.', 'Vì hệ điều hành giúp màn hình không bị bám bụi.', 'Vì máy tính chỉ có thể kết nối loa khi có hệ điều hành Android.'], a: 0 },
+      { id: 30, lesson: 2, level: 'Hiểu', q: 'Ý nghĩa của phần mở rộng trong tên tệp là gì?', opts: ['Cho biết dung lượng của tệp.', 'Giúp nhận biết loại tệp và xác định phần mềm ứng dụng nào có thể mở hoặc xử lí tệp đó.', 'Cho biết ngày tạo tệp.', 'Giúp tăng tốc độ sao chép tệp.'], a: 1 },
+      { id: 31, lesson: 2, level: 'Hiểu', q: 'Nhóm nào sau đây chỉ gồm các phần mềm ứng dụng?', opts: ['Windows, macOS, Linux.', 'Android, iOS, Paint.', 'Microsoft Word, Chrome, Photoshop.', 'Linux, Edge, Word.'], a: 2 },
+      { id: 32, lesson: 2, level: 'Hiểu', q: 'Tệp tin nào dưới đây là tệp hình ảnh?', opts: ['baitap.docx', 'nhac_vui.mp3', 'phongcanh.jpg', 'huongdan.txt'], a: 2 },
+      { id: 33, lesson: 2, level: 'Hiểu', q: 'Nhận định nào sau đây là đúng khi nói về mối quan hệ giữa hệ điều hành và phần mềm ứng dụng?', opts: ['Phần mềm ứng dụng điều khiển trực tiếp hệ điều hành.', 'Hệ điều hành cung cấp môi trường để các phần mềm ứng dụng chạy được trên máy tính.', 'Một máy tính không cần hệ điều hành vẫn chạy tốt phần mềm ứng dụng.', 'Phần mềm ứng dụng và hệ điều hành là cùng một loại phần mềm.'], a: 1 },
+      { id: 34, lesson: 2, level: 'Hiểu', q: 'Khi nhìn thấy tệp tin có tên là BaoCao.Nhom1.2026.docx, phần mở rộng của tệp là gì?', opts: ['.Nhom1', '.2026', '.docx', 'BaoCao'], a: 2 },
+      { id: 35, lesson: 2, level: 'Hiểu', q: 'Phát biểu nào sau đây về trình duyệt web (như Chrome, Edge) là đúng?', opts: ['Là hệ điều hành trên máy tính.', 'Là phần mềm ứng dụng giúp truy cập và duyệt thông tin trên web.', 'Là thiết bị vào của máy tính.', 'Là công cụ quản lý tệp gốc của Windows.'], a: 1 },
+      { id: 36, lesson: 2, level: 'Vận dụng', q: 'An muốn tạo một bức thiệp chúc mừng sinh nhật mẹ bằng cách vẽ và chỉnh sửa hình ảnh trên máy tính. An nên mở phần mềm nào?', opts: ['Paint hoặc Photoshop.', 'Microsoft Word.', 'Google Chrome.', 'Windows.'], a: 0 },
+      { id: 37, lesson: 2, level: 'Vận dụng', q: 'Khi nhận được một tệp có tên Baigiang_Lichsu.mp3 từ bạn bè, em có thể biết trước nội dung của tệp là dạng gì để mở bằng phần mềm nghe nhạc?', opts: ['Tệp văn bản.', 'Tệp hình ảnh.', 'Tệp âm thanh.', 'Tệp chương trình.'], a: 2 },
+      { id: 38, lesson: 2, level: 'Vận dụng', q: 'Hoa mới mua một chiếc máy tính mới chưa được cài đặt hệ điều hành. Hoa có thể cài ngay phần mềm soạn thảo Microsoft Word để làm bài tập được không?', opts: ['Có, chỉ cần chép vào USB là chạy được.', 'Không, cần cài đặt hệ điều hành (như Windows, macOS hoặc Linux) trước.', 'Có, vì Word là phần mềm hệ thống.', 'Không, vì máy tính mới phải cài Android trước.'], a: 1 },
+      { id: 39, lesson: 2, level: 'Vận dụng', q: 'Trong thư mục của em có các tệp: anh_lop.jpg, bai_hat.mp3, don_xin_nghi.docx. Nếu giáo viên yêu cầu nộp tệp văn bản đơn xin nghỉ, em sẽ chọn tệp nào?', opts: ['anh_lop.jpg', 'bai_hat.mp3', 'don_xin_nghi.docx', 'Cả ba tệp.'], a: 2 },
+      { id: 40, lesson: 2, level: 'Vận dụng', q: 'Nam muốn tìm kiếm thông tin về lịch sử Việt Nam trên mạng Internet. Nam cần khởi động phần mềm ứng dụng nào?', opts: ['Paint.', 'Google Chrome hoặc Microsoft Edge.', 'Photoshop.', 'Linux.'], a: 1 },
+      { id: 41, lesson: 2, level: 'Vận dụng', q: 'Khi đổi tên tệp bài_tập.jpg thành bài_tập.docx mà không dùng phần mềm chuyển đổi, điều gì sẽ xảy ra?', opts: ['Hình ảnh tự động biến thành văn bản.', 'Phần mềm Word có thể không mở được tệp hoặc báo lỗi vì định dạng thực tế vẫn là hình ảnh.', 'Tệp tự động chuyển thành tệp âm thanh.', 'Tệp trở nên nhẹ hơn gấp đôi.'], a: 1 },
+      { id: 42, lesson: 2, level: 'Vận dụng', q: 'Một trường học muốn sử dụng máy tính miễn phí, mã nguồn mở để giảng dạy. Hệ điều hành nào trong danh sách sau phù hợp nhất với lựa chọn này?', opts: ['Linux.', 'Microsoft Word.', 'Photoshop.', 'Chrome.'], a: 0 },
+
+      // ==================== BÀI 3 (43-63) ====================
+      { id: 43, lesson: 3, level: 'Biết', q: 'Dữ liệu trong máy tính thường được sắp xếp theo cấu trúc nào?', opts: ['Cấu trúc đường thẳng.', 'Cấu trúc hình tròn.', 'Cấu trúc hình cây.', 'Cấu trúc lưới ô vuông.'], a: 2 },
+      { id: 44, lesson: 3, level: 'Biết', q: 'Chương trình quản lí tệp phổ biến trên hệ điều hành Windows là gì?', opts: ['File Explorer.', 'Microsoft Word.', 'Paint.', 'Chrome.'], a: 0 },
+      { id: 45, lesson: 3, level: 'Biết', q: 'Phần mở rộng nào sau đây thường là của tệp chương trình?', opts: ['.docx', '.jpg', '.mp3', '.exe'], a: 3 },
+      { id: 46, lesson: 3, level: 'Biết', q: 'Sao lưu dữ liệu (Backup) là gì?', opts: ['Xóa bớt các tệp không dùng đến.', 'Tạo ra bản sao các tệp và thư mục rồi lưu chúng lên một thiết bị lưu trữ.', 'Đổi tên toàn bộ thư mục.', 'Cài lại hệ điều hành máy tính.'], a: 1 },
+      { id: 47, lesson: 3, level: 'Biết', q: 'Có mấy loại sao lưu dữ liệu chính được đề cập trong bài học?', opts: ['2 loại: Sao lưu cục bộ và sao lưu từ xa.', '3 loại: Sao lưu nhanh, chậm và trung bình.', '1 loại: Chỉ sao lưu trên ổ cứng ngoài.', '4 loại khác nhau.'], a: 0 },
+      { id: 48, lesson: 3, level: 'Biết', q: 'Thiết bị nào sau đây dùng để sao lưu dữ liệu?', opts: ['Bàn phím.', 'Chuột.', 'USB, thẻ nhớ, ổ cứng ngoài.', 'Màn hình.'], a: 2 },
+      { id: 49, lesson: 3, level: 'Biết', q: 'Theo quy tắc đặt mật khẩu mạnh, mật khẩu cần có độ dài ít nhất bao nhiêu kí tự?', opts: ['4 kí tự.', '6 kí tự.', '8 kí tự.', '12 kí tự.'], a: 2 },
+      { id: 50, lesson: 3, level: 'Hiểu', q: 'Quy tắc đặt tên tệp và thư mục nào sau đây là hợp lý nhất?', opts: ['Đặt tên ngẫu nhiên bằng các con số.', 'Đặt tên gợi nhớ, phản ánh đúng nội dung của tệp hoặc thư mục để dễ tìm kiếm.', 'Đặt tên giống hệt nhau cho tất cả các tệp.', 'Đặt tên càng dài càng tốt.'], a: 1 },
+      { id: 51, lesson: 3, level: 'Hiểu', q: 'Chức năng chính của việc sao lưu dữ liệu là gì?', opts: ['Giúp máy tính chạy nhanh hơn.', 'Cho phép khôi phục lại dữ liệu nếu có sự cố xảy ra với bản gốc.', 'Giúp màn hình hiển thị đẹp hơn.', 'Tự động diệt virus cho máy tính.'], a: 1 },
+      { id: 52, lesson: 3, level: 'Hiểu', q: 'Lưu trữ dữ liệu bằng công nghệ đám mây (như Google Drive, OneDrive) thuộc hình thức sao lưu nào?', opts: ['Sao lưu cục bộ.', 'Sao lưu từ xa.', 'Không phải sao lưu.', 'Sao lưu tạm thời.'], a: 1 },
+      { id: 53, lesson: 3, level: 'Hiểu', q: 'Mật khẩu nào sau đây KHÔNG an toàn?', opts: ['K@m7#pQ9', 'H0cT@p!2026', '12345678', 'Tr$9vB2n'], a: 2 },
+      { id: 54, lesson: 3, level: 'Hiểu', q: 'Vì sao không nên dùng ngày tháng năm sinh hoặc số điện thoại cá nhân để đặt mật khẩu?', opts: ['Vì hệ điều hành không cho phép nhập số.', 'Vì người khác dễ dàng đoán ra, làm giảm tính bảo mật của tài khoản.', 'Vì mật khẩu đó quá dài.', 'Vì không thể thay đổi lại được.'], a: 1 },
+      { id: 55, lesson: 3, level: 'Hiểu', q: 'Để phòng tránh virus máy tính hiệu quả, chúng ta nên làm gì?', opts: ['Tắt phần mềm diệt virus để máy nhẹ hơn.', 'Tải mọi phần mềm miễn phí trên các trang web lạ.', 'Luôn bật, cập nhật phần mềm bảo mật (như Windows Defender) và không tải phần mềm trôi nổi không rõ nguồn gốc.', 'Mở tất cả các tệp .exe do người lạ gửi qua mạng.'], a: 2 },
+      { id: 56, lesson: 3, level: 'Hiểu', q: 'Mật khẩu nào sau đây được đánh giá là mật khẩu mạnh nhất?', opts: ['nguyenvanan', '20132026', 'An_2013', 'T!nH0c#7A2'], a: 3 },
+      { id: 57, lesson: 3, level: 'Vận dụng', q: 'Em có rất nhiều bài tập và tài liệu học tập của các môn Toán, Văn, Anh, Tin. Cách tổ chức thư mục nào sau đây là khoa học nhất?', opts: ['Lưu tất cả các tệp vào màn hình Desktop.', 'Tạo thư mục gốc HocTap, bên trong tạo các thư mục con Toan, Van, Anh, Tin để lưu đúng tệp từng môn.', 'Lưu hết vào thư mục Downloads và đổi tên thành 1, 2, 3, 4.', 'Tạo duy nhất 1 thư mục BaiTap cho tất cả mọi thứ.'], a: 1 },
+      { id: 58, lesson: 3, level: 'Vận dụng', q: 'Khi đang làm việc trên máy tính ở trường, em muốn mang bài trình chiếu về nhà làm tiếp trên máy cá nhân. Biện pháp sao lưu cục bộ tiện lợi nhất là:', opts: ['Chụp ảnh màn hình bằng điện thoại.', 'Sao chép tệp vào USB hoặc thẻ nhớ.', 'In ra giấy rồi về nhà gõ lại.', 'Xóa tệp trên máy trường.'], a: 1 },
+      { id: 59, lesson: 3, level: 'Vận dụng', q: 'Máy tính của Lan bất ngờ bị hỏng ổ cứng khiến toàn bộ dữ liệu gốc bị mất. Tuy nhiên, Lan vẫn có thể lấy lại toàn bộ bài học vì trước đó Lan đã làm gì?', opts: ['Đã đổi tên các tệp tin.', 'Đã sao lưu dữ liệu lên công nghệ đám mây hoặc ổ cứng ngoài.', 'Đã đặt mật khẩu rất mạnh cho máy tính.', 'Đã quét dọn thùng rác máy tính.'], a: 1 },
+      { id: 60, lesson: 3, level: 'Vận dụng', q: 'Bạn Nam nhận được một đường link lạ gửi kèm tệp QuaTang.exe và được bảo tải về chạy để nhận thưởng. Em sẽ khuyên Nam như thế nào?', opts: ['Tải về chạy ngay kẻo hết hạn.', 'Tuyệt đối không tải và không chạy tệp chương trình không rõ nguồn gốc để tránh nhiễm virus.', 'Đổi đuôi .exe thành .jpg rồi mở.', 'Gửi tệp đó cho các bạn khác thử trước.'], a: 1 },
+      { id: 61, lesson: 3, level: 'Vận dụng', q: 'Tài khoản học tập của Hà đang dùng mật khẩu là Ha123456. Để nâng cao bảo mật theo đúng quy tắc mật khẩu mạnh, Hà nên đổi thành mật khẩu nào?', opts: ['Ha654321', 'NguyenThiHa', 'H@m!7kQ9z', '123456789'], a: 2 },
+      { id: 62, lesson: 3, level: 'Vận dụng', q: 'Khi mở File Explorer để tìm tệp báo cáo thực hành môn Tin học, em thấy 4 tệp tên là New Document.docx, File1.docx, abc.docx và BaoCao_ThucHanh_Tin7.docx. Cách đặt tên của tệp nào giúp em nhận ra ngay nội dung?', opts: ['New Document.docx', 'File1.docx', 'abc.docx', 'BaoCao_ThucHanh_Tin7.docx'], a: 3 },
+      { id: 63, lesson: 3, level: 'Vận dụng', q: 'Khi muốn bảo vệ thông tin riêng tư trên máy tính dùng chung ở gia đình, biện pháp nào sau đây là phù hợp nhất?', opts: ['Tạo tài khoản người dùng riêng có đặt mật khẩu mạnh cho từng người.', 'Không bao giờ tắt máy tính.', 'Tắt phần mềm Windows Defender.', 'Xóa hết các tệp sau mỗi lần dùng.'], a: 0 },
+
+      // ==================== BÀI 4 (64-84) ====================
+      { id: 64, lesson: 4, level: 'Biết', q: 'Ngoài mạng xã hội, kênh nào sau đây cũng là kênh trao đổi thông tin phổ biến trên Internet?', opts: ['Thư điện tử (Mail) và diễn đàn (Forum).', 'Bảng phấn và vở ghi.', 'Loa phát thanh xã.', 'Máy in và máy quét.'], a: 0 },
+      { id: 65, lesson: 4, level: 'Biết', q: 'Mạng xã hội là gì?', opts: ['Một phần mềm dùng để soạn thảo văn bản.', 'Cộng đồng trực tuyến nơi mọi người tương tác, thảo luận, chia sẻ thông tin mà không bị giới hạn bởi khoảng cách địa lý.', 'Thiết bị giúp kết nối máy tính với màn hình.', 'Chương trình diệt virus trên máy tính.'], a: 1 },
+      { id: 66, lesson: 4, level: 'Biết', q: 'Ví dụ nào sau đây là mạng xã hội chuyên dùng để chia sẻ video?', opts: ['YouTube.', 'Microsoft Word.', 'Paint.', 'File Explorer.'], a: 0 },
+      { id: 67, lesson: 4, level: 'Biết', q: 'Ứng dụng nào sau đây là diễn đàn học tập lập trình trực tuyến cho học sinh?', opts: ['Scratch.', 'Photoshop.', 'Windows Defender.', 'Linux.'], a: 0 },
+      { id: 68, lesson: 4, level: 'Biết', q: 'Độ tuổi quy định tối thiểu thường thấy để tham gia phần lớn các mạng xã hội là:', opts: ['Từ 6 tuổi trở lên.', 'Từ 10 tuổi trở lên.', 'Từ 13 tuổi trở lên.', 'Từ 20 tuổi trở lên.'], a: 2 },
+      { id: 69, lesson: 4, level: 'Biết', q: 'Thông tin được chia sẻ trên mạng xã hội có thể ở dạng nào?', opts: ['Chỉ có văn bản.', 'Chỉ có hình ảnh.', 'Văn bản, hình ảnh, âm thanh, video.', 'Chỉ có âm thanh.'], a: 2 },
+      { id: 70, lesson: 4, level: 'Biết', q: 'Mạng xã hội nào dưới đây chủ yếu nổi bật về giao lưu, kết nối và nhắn tin hàng ngày ở Việt Nam?', opts: ['Facebook, Zalo.', 'Paint, Word.', 'Excel, PowerPoint.', 'Windows, macOS.'], a: 0 },
+      { id: 71, lesson: 4, level: 'Hiểu', q: 'Phát biểu nào sau đây thể hiện đúng tính hai mặt của mạng xã hội?', opts: ['Mạng xã hội hoàn toàn tốt, không có bất kỳ rủi ro nào.', 'Mạng xã hội chỉ mang lại rủi ro, không có lợi ích gì.', 'Mạng xã hội mang lại lợi ích kết nối nhưng cũng tiềm ẩn rủi ro về thông tin giả, đe dọa, bắt nạt.', 'Mạng xã hội chỉ dùng được khi không có Internet.'], a: 2 },
+      { id: 72, lesson: 4, level: 'Hiểu', q: 'Việc sử dụng thông tin trên mạng xã hội vào mục đích sai trái sẽ dẫn đến hậu quả gì?', opts: ['Không có vấn đề gì vì trên mạng là thế giới ảo.', 'Là vi phạm pháp luật và có thể bị xử lý nghiêm khắc.', 'Chỉ bị mất mật khẩu tài khoản.', 'Máy tính tự động tắt nguồn.'], a: 1 },
+      { id: 73, lesson: 4, level: 'Hiểu', q: 'Tại sao các mạng xã hội lại đặt ra quy định về độ tuổi tối thiểu khi tạo tài khoản?', opts: ['Vì trẻ nhỏ không biết dùng bàn phím.', 'Để bảo vệ trẻ em khỏi các nội dung không phù hợp và những rủi ro trực tuyến.', 'Vì mạng xã hội chỉ dành cho người đi làm.', 'Để tiết kiệm điện cho máy chủ.'], a: 1 },
+      { id: 74, lesson: 4, level: 'Hiểu', q: 'Điểm khác biệt lớn giữa trao đổi thông tin qua mạng xã hội và gặp mặt trực tiếp là gì?', opts: ['Mạng xã hội bị giới hạn bởi khoảng cách địa lý.', 'Mạng xã hội cho phép tương tác, chia sẻ thông tin mà không bị giới hạn bởi khoảng cách địa lý.', 'Gặp mặt trực tiếp có thể gửi video tức thì cho hàng nghìn người.', 'Mạng xã hội không thể gửi hình ảnh.'], a: 1 },
+      { id: 75, lesson: 4, level: 'Hiểu', q: 'Trong các nền tảng sau, nền tảng nào chủ yếu nổi tiếng với việc chia sẻ hình ảnh?', opts: ['Instagram.', 'Scratch.', 'File Explorer.', 'Microsoft Excel.'], a: 0 },
+      { id: 76, lesson: 4, level: 'Hiểu', q: 'Kênh trao đổi thông tin nào phù hợp nhất để gửi một văn bản bài tập chính thức kèm tệp đính kèm đến cô giáo?', opts: ['Đăng công khai lên TikTok.', 'Thư điện tử (Email).', 'Bình luận dưới một video YouTube.', 'Đăng lên Instagram.'], a: 1 },
+      { id: 77, lesson: 4, level: 'Hiểu', q: 'Khi đọc một thông tin giật gân trên mạng xã hội, người dùng thông minh cần làm gì trước khi chia sẻ?', opts: ['Chia sẻ ngay cho mọi người biết đầu tiên.', 'Kiểm chứng độ chính xác của thông tin từ các nguồn đáng tin cậy.', 'Tự thêm chi tiết cho hấp dẫn hơn.', 'Viết toàn chữ in hoa để gây chú ý.'], a: 1 },
+      { id: 78, lesson: 4, level: 'Vận dụng', q: 'Minh (12 tuổi) muốn tạo tài khoản Facebook nhưng hệ thống yêu cầu phải từ 13 tuổi trở lên. Minh nên làm gì?', opts: ['Khai gian tuổi lên 20 để tạo tài khoản.', 'Tuân thủ quy định độ tuổi, chưa tạo tài khoản và có thể trao đổi học tập qua các kênh được phụ huynh/nhà trường hướng dẫn.', 'Mượn mật khẩu của người lạ để đăng nhập.', 'Tức giận và tắt máy tính.'], a: 1 },
+      { id: 79, lesson: 4, level: 'Vận dụng', q: 'Nhóm học tập của lớp 7A muốn tìm một kênh để các bạn cùng đăng dự án lập trình trò chơi nhỏ, xem bài của nhau và góp ý. Nền tảng nào phù hợp nhất?', opts: ['Scratch.', 'TikTok.', 'Zalo gia đình.', 'File Explorer.'], a: 0 },
+      { id: 80, lesson: 4, level: 'Vận dụng', q: 'Lan thấy một bài đăng trên mạng xã hội có nội dung sai sự thật gây hoang mang cho học sinh. Lan nên làm gì?', opts: ['Nhấn nút chia sẻ ngay lập tức.', 'Bình luận chửi bới người đăng.', 'Không chia sẻ thông tin giả và có thể báo cáo (report) bài viết đó.', 'Gửi riêng cho cả lớp để bàn tán.'], a: 2 },
+      { id: 81, lesson: 4, level: 'Vận dụng', q: 'Để gửi thông báo lịch học nhóm kèm hình ảnh sơ đồ tư duy cho 5 bạn cùng tổ, kênh nào sau đây giúp trao đổi nhanh và thuận tiện?', opts: ['Nhóm chat trên Zalo.', 'Phần mềm Paint.', 'Máy in.', 'Ổ cứng ngoài.'], a: 0 },
+      { id: 82, lesson: 4, level: 'Vận dụng', q: 'Bạn Hùng rất thích xem các video thí nghiệm khoa học để tự học thêm ở nhà. Kênh nào sau đây phù hợp nhất cho Hùng?', opts: ['YouTube.', 'File Explorer.', 'Windows Defender.', 'Microsoft Word.'], a: 0 },
+      { id: 83, lesson: 4, level: 'Vận dụng', q: 'Một tài khoản lạ trên mạng xã hội nhắn tin đe dọa sẽ đăng ảnh xấu của em nếu em không chuyển tiền. Đây là rủi ro gì của mạng xã hội?', opts: ['Đe dọa, bắt nạt và tống tiền trên mạng.', 'Lỗi phần mềm hệ thống.', 'Lỗi kết nối bàn phím.', 'Sao lưu từ xa.'], a: 0 },
+      { id: 84, lesson: 4, level: 'Vận dụng', q: 'Khi tham gia thảo luận trên một diễn đàn học tập (Forum), học sinh cần lưu ý điều gì?', opts: ['Tôn trọng ý kiến mọi người, thảo luận đúng chủ đề và tuân thủ quy tắc sử dụng an toàn.', 'Viết tắt vô tội vạ để tiết kiệm thời gian.', 'Chia sẻ số điện thoại và địa chỉ nhà cho mọi người.', 'Nói xấu thầy cô và bạn bè.'], a: 0 },
+
+      // ==================== BÀI 5 (85-106) ====================
+      { id: 85, lesson: 5, level: 'Biết', q: 'Nguyên tắc cơ bản khi giao tiếp qua mạng là gì?', opts: ['Trên mạng không ai biết mình là ai nên muốn nói gì cũng được.', 'Lời nói trên mạng có sức mạnh lớn và tác động thực tế như ngoài đời, cần tôn trọng người khác.', 'Chỉ cần lịch sự với người quen, không cần lịch sự với người lạ.', 'Luôn sử dụng từ lóng và viết tắt.'], a: 1 },
+      { id: 86, lesson: 5, level: 'Biết', q: 'Khi nhắn tin qua mạng, việc viết TOÀN BỘ CHỮ IN HOA thường gây hiểu lầm như thế nào?', opts: ['Người đọc cảm thấy rất vui vẻ.', 'Dễ bị hiểu lầm là đang quát tháo hoặc tức giận.', 'Thể hiện sự kính trọng tối đa.', 'Giúp tin nhắn gửi đi nhanh hơn.'], a: 1 },
+      { id: 87, lesson: 5, level: 'Biết', q: 'Hành động nào sau đây NÊN làm khi giao tiếp trực tuyến?', opts: ['Đăng ảnh người khác lên mạng khi chưa được phép.', 'Hỏi thông tin riêng tư quá mức của người khác.', 'Sử dụng ngôn ngữ lịch sự, tôn trọng khi nhắn tin, gửi thư điện tử.', 'Chuyển tiếp thông tin chưa kiểm chứng.'], a: 2 },
+      { id: 88, lesson: 5, level: 'Biết', q: 'Khi vô tình truy cập phải trang web có nội dung xấu, không phù hợp lứa tuổi, việc đầu tiên em cần làm là gì?', opts: ['Tiếp tục xem vì tò mò.', 'Đóng ngay lập tức trang web đó.', 'Gửi đường link cho bạn cùng lớp xem thử.', 'Lưu trang web vào mục yêu thích.'], a: 1 },
+      { id: 89, lesson: 5, level: 'Biết', q: 'Đâu là một trong những biểu hiện của chứng nghiện Internet?', opts: ['Tích cực chơi thể thao ngoài trời.', 'Dùng thiết bị điện tử quá nhiều, thức khuya, dễ cáu kỉnh, ảnh hưởng xấu đến học tập.', 'Tự đặt giới hạn thời gian sử dụng thiết bị trong ngày.', 'Đọc sách giấy vào buổi tối.'], a: 1 },
+      { id: 90, lesson: 5, level: 'Biết', q: 'Để lưu giữ bằng chứng khi bị bắt nạt trên mạng, em nên làm gì?', opts: ['Xóa sạch toàn bộ tin nhắn.', 'Chụp màn hình các nội dung đe dọa, xúc phạm.', 'Tắt máy và không bao giờ dùng mạng nữa.', 'Nhắn tin chửi lại đối phương.'], a: 1 },
+      { id: 91, lesson: 5, level: 'Biết', q: 'Biện pháp nào sau đây giúp phòng tránh nghiện Internet?', opts: ['Mang điện thoại lên giường ngủ mỗi đêm.', 'Chơi game liên tục suốt cuối tuần.', 'Hạn chế mang thiết bị điện tử vào phòng riêng và tham gia các hoạt động ngoại khóa, thể dục thể thao.', 'Bỏ học để ngồi quán Internet.'], a: 2 },
+      { id: 92, lesson: 5, level: 'Hiểu', q: 'Tại sao chúng ta không nên đăng ảnh của bạn bè lên mạng xã hội khi chưa có sự đồng ý của bạn?', opts: ['Vì làm giảm dung lượng bộ nhớ máy tính.', 'Vì đó là hành vi thiếu tôn trọng, có thể xâm phạm quyền riêng tư và làm tổn thương bạn.', 'Vì mạng xã hội sẽ tự động khóa máy tính.', 'Vì ảnh chụp trên mạng luôn bị mờ.'], a: 1 },
+      { id: 93, lesson: 5, level: 'Hiểu', q: 'Vì sao khi bị bắt nạt trên mạng, học sinh không nên trả đũa bằng lời lẽ thô tục?', opts: ['Vì làm như vậy sẽ khiến sự việc trở nên căng thẳng hơn và chính mình cũng vi phạm quy tắc ứng xử văn minh.', 'Vì kẻ bắt nạt sẽ tắt máy tính ngay.', 'Vì trả đũa tốn nhiều dung lượng Internet.', 'Vì điện thoại sẽ bị hết pin nhanh.'], a: 0 },
+      { id: 94, lesson: 5, level: 'Hiểu', q: 'Việc lạm dụng từ viết tắt vô tội vạ khi gửi email cho thầy cô sẽ gây ra tác hại gì?', opts: ['Giúp email nhìn chuyên nghiệp hơn.', 'Khiến người đọc khó hiểu, thiếu lịch sự và dễ gây hiểu lầm ý muốn truyền đạt.', 'Giúp thầy cô chấm bài nhanh hơn.', 'Không có bất kỳ ảnh hưởng nào.'], a: 1 },
+      { id: 95, lesson: 5, level: 'Hiểu', q: 'Vì sao nên nhờ người lớn (bố mẹ, thầy cô) hỗ trợ khi gặp thông tin độc hại hoặc bị bắt nạt trên mạng?', opts: ['Vì người lớn có kinh nghiệm, có thể cài đặt phần mềm chặn, báo cáo và bảo vệ em kịp thời.', 'Vì người lớn không dùng Internet.', 'Vì bố mẹ sẽ mua máy tính mới ngay.', 'Vì giáo viên có thể tự sửa lỗi bàn phím.'], a: 0 },
+      { id: 96, lesson: 5, level: 'Hiểu', q: 'Biểu hiện "dễ cáu kỉnh, mệt mỏi, sút giảm kết quả học tập" ở người nghiện Internet xuất phát từ nguyên nhân nào?', opts: ['Do sử dụng thiết bị điện tử quá nhiều, thức khuya làm ảnh hưởng xấu đến sức khỏe và tâm lý.', 'Do màn hình máy tính có độ phân giải thấp.', 'Do không dùng chuột không dây.', 'Do học quá nhiều môn Tin học.'], a: 0 },
+      { id: 97, lesson: 5, level: 'Hiểu', q: 'Hành vi nào dưới đây KHÔNG phải là ứng xử có văn hóa qua mạng?', opts: ['Lắng nghe và giữ gìn mối quan hệ tốt đẹp.', 'Bảo vệ thông tin tài khoản cá nhân.', 'Xúc phạm danh dự, nhân phẩm của người khác trong phần bình luận.', 'Tự chủ thời gian sử dụng Internet.'], a: 2 },
+      { id: 98, lesson: 5, level: 'Hiểu', q: 'Quy tắc "Không chuyển tiếp thông tin khi chưa kiểm chứng" nhằm mục đích gì?', opts: ['Tránh vô tình tiếp tay lan truyền tin giả, gây hại cho cộng đồng.', 'Tiết kiệm tiền điện hàng tháng.', 'Làm tăng tốc độ gõ phím.', 'Bảo vệ màn hình máy tính khỏi trầy xước.'], a: 0 },
+      { id: 99, lesson: 5, level: 'Vận dụng', q: 'Trong nhóm chat của lớp, bạn A gửi một bức ảnh hài hước chụp lén bạn B đang ngủ gật và rủ cả lớp vào trêu chọc. Em sẽ ứng xử như thế nào?', opts: ['Cười đùa và chia sẻ ảnh đó sang nhóm khác.', 'Nhẹ nhàng góp ý bạn A nên gỡ ảnh xuống vì đó là hành vi đùa cợt quá đáng, làm tổn thương bạn B.', 'Chỉnh sửa ảnh cho xấu hơn rồi gửi lại.', 'Không quan tâm nhưng vẫn lưu ảnh về máy.'], a: 1 },
+      { id: 100, lesson: 5, level: 'Vận dụng', q: 'Em vô tình bấm vào một quảng cáo lạ trên mạng và hiện ra trang web có nội dung không phù hợp với lứa tuổi. Em cần xử lý như thế nào?', opts: ['Tắt ngay trang web đó và nhờ bố mẹ hoặc thầy cô kiểm tra, cài đặt phần mềm chặn nếu cần.', 'Nhấn vào các nút tải về để tắt quảng cáo.', 'Chụp lại gửi cho bạn thân xem cùng.', 'Cứ để nguyên trang web đó mở trên màn hình.'], a: 0 },
+      { id: 101, lesson: 5, level: 'Vận dụng', q: 'Thời gian gần đây, Minh thường xuyên thức đến 1 giờ sáng để xem TikTok, sáng đi học hay ngủ gật và điểm số giảm sút. Em hãy gợi ý giải pháp phù hợp nhất cho Minh:', opts: ['Mua một chiếc điện thoại màn hình lớn hơn để xem cho rõ.', 'Tự đặt giới hạn thời gian dùng điện thoại trong ngày, không mang thiết bị vào phòng riêng khi đi ngủ và chơi thể thao buổi chiều.', 'Uống thật nhiều cà phê để thức đêm xem tiếp.', 'Nghỉ học ở nhà để ngủ bù.'], a: 1 },
+      { id: 102, lesson: 5, level: 'Vận dụng', q: 'Khi nhận được một email từ cô giáo dặn dò lịch kiểm tra, câu trả lời nào của em thể hiện sự giao tiếp văn minh, lịch sự nhất?', opts: ['OK CO, EM BIET RUI', 'Em chào cô, em đã nhận được thông báo và sẽ chuẩn bị bài đầy đủ ạ. Em cảm ơn cô!', 'uhm ok', 'Không trả lời.'], a: 1 },
+      { id: 103, lesson: 5, level: 'Vận dụng', q: 'Một tài khoản ẩn danh liên tục bình luận chê bai, xúc phạm ngoại hình của Lan dưới các bài đăng học tập. Lan nên thực hiện quy trình xử lý nào?', opts: ['Chặn tài khoản đó, chụp màn hình lưu bằng chứng và chia sẻ với bố mẹ hoặc thầy cô giáo.', 'Rủ nhóm bạn vào chửi bới lại tài khoản kia.', 'Giấu kín mọi chuyện vì sợ bố mẹ mắng.', 'Trả lời thật nhiều để cãi thắng đối phương.'], a: 0 },
+      { id: 104, lesson: 5, level: 'Vận dụng', q: 'Bạn của Nam nhờ Nam gửi cho địa chỉ nhà cụ thể và lịch trình đi làm của bố mẹ Nam qua một nhóm chat công khai có nhiều người lạ. Nam nên làm gì?', opts: ['Gửi đầy đủ vì tin tưởng bạn.', 'Từ chối chia sẻ thông tin riêng tư lên nhóm công khai để đảm bảo an toàn.', 'Gửi kèm cả số điện thoại và mật khẩu tài khoản.', 'Gửi ảnh chụp thẻ căn cước của bố mẹ.'], a: 1 },
+      { id: 105, lesson: 5, level: 'Vận dụng', q: 'Trong khi đang thảo luận nhóm trực tuyến, một thành viên đưa ra ý kiến khác với em. Cách ứng xử văn minh nhất là:', opts: ['Gõ toàn chữ hoa để phản bác lại thật mạnh mẽ.', 'Lắng nghe, tôn trọng ý kiến của bạn và trình bày quan điểm của mình một cách lịch sự.', 'Thoát nhóm ngay lập tức.', 'Nói tục để bạn không dám phát biểu nữa.'], a: 1 },
+      { id: 106, lesson: 5, level: 'Vận dụng', q: 'Để tránh bị thu hút quá mức bởi các trò chơi trực tuyến vào buổi tối, bố mẹ có thể thống nhất với em quy tắc nào?', opts: ['Để máy tính ở khu vực sinh hoạt chung thay vì trong phòng ngủ riêng và giới hạn thời gian chơi hợp lý.', 'Cho phép chơi đến khi nào buồn ngủ thì thôi.', 'Tự khóa cửa phòng riêng khi dùng máy tính.', 'Không tham gia bất kỳ hoạt động thể chất nào.'], a: 0 },
+
+      // ==================== BÀI 6 (107-128) ====================
+      { id: 107, lesson: 6, level: 'Biết', q: 'Phần mềm bảng tính giúp người dùng thực hiện công việc chính nào sau đây?', opts: ['Trình bày thông tin dưới dạng bảng, tính toán và xây dựng biểu đồ minh họa.', 'Vẽ tranh sơn dầu.', 'Quét ảnh từ giấy.', 'Phát âm thanh thay cho loa.'], a: 0 },
+      { id: 108, lesson: 6, level: 'Biết', q: 'Trên trang tính, các cột được đặt tên bằng gì theo thứ tự từ trái sang phải?', opts: ['Các số 1, 2, 3,...', 'Các chữ cái A, B, C,...', 'Các ký hiệu @, #, $,...', 'Các tháng trong năm.'], a: 1 },
+      { id: 109, lesson: 6, level: 'Biết', q: 'Trên trang tính, các hàng được đặt tên bằng gì theo thứ tự từ trên xuống dưới?', opts: ['Các chữ cái A, B, C,...', 'Các số 1, 2, 3,...', 'Các màu sắc khác nhau.', 'Tên các phần mềm.'], a: 1 },
+      { id: 110, lesson: 6, level: 'Biết', q: 'Địa chỉ của một ô tính được viết theo quy tắc nào?', opts: ['Tên hàng đứng trước, tên cột đứng sau (ví dụ 1A).', 'Tên cột đứng trước, tên hàng đứng sau (ví dụ A1).', 'Chỉ ghi tên cột.', 'Chỉ ghi tên hàng.'], a: 1 },
+      { id: 111, lesson: 6, level: 'Biết', q: 'Kí hiệu nào dùng để phân cách giữa ô góc trên bên trái và ô góc dưới bên phải trong địa chỉ vùng dữ liệu?', opts: ['Dấu phẩy ,', 'Dấu chấm phẩy ;', 'Dấu hai chấm :', 'Dấu chấm .'], a: 2 },
+      { id: 112, lesson: 6, level: 'Biết', q: 'Nơi hiển thị địa chỉ của ô hiện thời trên giao diện bảng tính gọi là gì?', opts: ['Hộp địa chỉ.', 'Tên trang tính.', 'Thanh công cụ định dạng.', 'Nhóm lệnh Font.'], a: 0 },
+      { id: 113, lesson: 6, level: 'Biết', q: 'Các lệnh định dạng phông chữ, cỡ chữ, màu nền, căn lề nằm trong thẻ nào của phần mềm bảng tính?', opts: ['Thẻ Insert.', 'Thẻ Home (nhóm lệnh Font và Alignment).', 'Thẻ View.', 'Thẻ File.'], a: 1 },
+      { id: 114, lesson: 6, level: 'Hiểu', q: 'Dấu hiệu nhận biết ô hiện thời (ô đang được chọn để làm việc) trên trang tính là gì?', opts: ['Luôn có viền đậm xung quanh.', 'Luôn chuyển sang màu đỏ.', 'Luôn biến mất khỏi màn hình.', 'Luôn có chữ in nghiêng.'], a: 0 },
+      { id: 115, lesson: 6, level: 'Hiểu', q: 'Địa chỉ vùng B4:E11 biểu diễn tập hợp các ô như thế nào?', opts: ['Chỉ gồm hai ô là B4 và E11.', 'Nhiều ô liền kề tạo thành hình chữ nhật có ô góc trên bên trái là B4 và ô góc dưới bên phải là E11.', 'Toàn bộ cột B và cột E.', 'Toàn bộ hàng 4 và hàng 11.'], a: 1 },
+      { id: 116, lesson: 6, level: 'Hiểu', q: 'Để chọn (đánh dấu) toàn bộ một hàng hoặc một cột trên trang tính, ta thực hiện thao tác nào?', opts: ['Nháy đúp vào ô bất kỳ.', 'Nháy chuột vào tên hàng hoặc tên cột.', 'Nhấn phím Enter.', 'Nhấn phím Spacebar.'], a: 1 },
+      { id: 117, lesson: 6, level: 'Hiểu', q: 'Khi nhập dữ liệu dạng văn bản (chữ hoặc hỗn hợp chữ và số) vào ô tính, dữ liệu sẽ mặc định tự động căn lề nào?', opts: ['Căn giữa.', 'Căn phải.', 'Căn trái.', 'Căn đều hai bên.'], a: 2 },
+      { id: 118, lesson: 6, level: 'Hiểu', q: 'Khi nhập dữ liệu dạng số hoặc ngày tháng vào ô tính, dữ liệu sẽ mặc định tự động căn lề nào?', opts: ['Căn trái.', 'Căn phải.', 'Căn giữa.', 'Không căn lề.'], a: 1 },
+      { id: 119, lesson: 6, level: 'Hiểu', q: 'Thao tác đúng để chỉnh sửa dữ liệu đã nhập sẵn trong một ô tính là:', opts: ['Nháy chuột phải và chọn Delete.', 'Nháy đúp chuột vào ô cần sửa để con trỏ soạn thảo xuất hiện, sửa nội dung rồi nhấn Enter.', 'Tắt phần mềm rồi mở lại.', 'Nhấn phím Ctrl + C.'], a: 1 },
+      { id: 120, lesson: 6, level: 'Hiểu', q: 'Khi kéo thả chuột từ ô C2 đến ô F5 để chọn một vùng dữ liệu, ô nào sẽ là ô hiện thời?', opts: ['Ô F5.', 'Ô C2 (ô chọn đầu tiên).', 'Ô A1.', 'Không có ô hiện thời.'], a: 1 },
+      { id: 121, lesson: 6, level: 'Vận dụng', q: 'Trong bảng tính, em muốn làm việc với ô nằm ở giao của cột D và hàng 7. Địa chỉ ô em cần nháy chọn là:', opts: ['7D', 'D7', 'D:7', '7:D'], a: 1 },
+      { id: 122, lesson: 6, level: 'Vận dụng', q: 'Một bảng điểm lớp 7A có dữ liệu của 10 bạn nằm liên tiếp từ cột A đến cột E và từ hàng 3 đến hàng 12. Địa chỉ vùng chứa dữ liệu đó là:', opts: ['A3:E12', 'A1:E12', 'A3;E12', '3A:12E'], a: 0 },
+      { id: 123, lesson: 6, level: 'Vận dụng', q: 'Em đang ở trong một bảng tính và muốn tạo thêm một trang tính mới cho học kỳ II mà không làm xáo trộn dữ liệu ở Sheet1. Em cần thao tác ở khu vực nào?', opts: ['Hộp địa chỉ ở góc trên.', 'Khu vực tên các trang tính (Sheet1, Sheet2,...) ở góc dưới bên trái.', 'Nhóm lệnh Font.', 'Vùng nhập dữ liệu.'], a: 1 },
+      { id: 124, lesson: 6, level: 'Vận dụng', q: 'Minh gõ tên "Nguyễn Văn An" vào ô A2 và số 9.5 vào ô B2 rồi nhấn Enter. Kết quả căn lề mặc định của hai ô sẽ là:', opts: ['Cả hai ô đều căn trái.', 'Cả hai ô đều căn phải.', 'Ô A2 căn trái, ô B2 căn phải.', 'Ô A2 căn phải, ô B2 căn trái.'], a: 2 },
+      { id: 125, lesson: 6, level: 'Vận dụng', q: 'Để in đậm, tô màu nền vàng và căn giữa tiêu đề bảng ở vùng A1:F1, em cần làm theo thứ tự các bước nào?', opts: ['Chọn vùng A1:F1 → vào thẻ Home, dùng các lệnh trong nhóm Font và Alignment.', 'Vào thẻ Home trước → gõ lại tiêu đề → nhấn Enter.', 'Nháy đúp vào ô A1 → nhấn Ctrl + C.', 'Đổi tên Sheet1 thành màu vàng.'], a: 0 },
+      { id: 126, lesson: 6, level: 'Vận dụng', q: 'Khi gõ nhầm từ "Toánh" thay vì "Toán" trong ô B3, Lan muốn sửa lại cho đúng mà không phải gõ lại toàn bộ. Lan nên làm gì?', opts: ['Nháy đúp vào ô B3, xóa chữ h rồi nhấn Enter.', 'Nháy vào cột B rồi nhấn Delete.', 'Đóng bảng tính không lưu.', 'Tạo một Sheet2 mới.'], a: 0 },
+      { id: 127, lesson: 6, level: 'Vận dụng', q: 'Cô giáo yêu cầu Lan chọn toàn bộ cột C để định dạng cỡ chữ. Thao tác nhanh nhất Lan nên dùng là:', opts: ['Kéo chuột từ ô C1 xuống tận ô C1000.', 'Nháy chuột vào tên cột C ở phía trên vùng nhập dữ liệu.', 'Nháy đúp vào ô C1.', 'Nhấn phím Enter liên tục.'], a: 1 },
+      { id: 128, lesson: 6, level: 'Vận dụng', q: 'Trong bảng chi tiêu gia đình, muốn biết nhanh mình đang đứng ở ô nào mà không cần dóng theo hàng và cột, em có thể nhìn vào đâu?', opts: ['Tên các trang tính.', 'Hộp địa chỉ (bên trái vùng nhập dữ liệu).', 'Thanh tiêu đề phần mềm.', 'Nhóm lệnh Font.'], a: 1 },
+
+      // ==================== BÀI 7 (129-150) ====================
+      { id: 129, lesson: 7, level: 'Biết', q: 'Mọi công thức toán học trong phần mềm bảng tính đều phải bắt đầu bằng kí hiệu nào?', opts: ['Dấu +', 'Dấu -', 'Dấu =', 'Dấu *'], a: 2 },
+      { id: 130, lesson: 7, level: 'Biết', q: 'Trong Excel, kí hiệu của phép toán nhân và phép toán chia lần lượt là:', opts: ['x và :', '* và /', '. và :', '^ và %'], a: 1 },
+      { id: 131, lesson: 7, level: 'Biết', q: 'Kí hiệu phép toán lũy thừa trong bảng tính là:', opts: ['^', '*', '**', '%'], a: 0 },
+      { id: 132, lesson: 7, level: 'Biết', q: 'Để nhóm các phép tính trong công thức bảng tính, ta chỉ sử dụng loại dấu ngoặc nào?', opts: ['Dấu ngoặc vuông [ ].', 'Dấu ngoặc nhọn { }.', 'Dấu ngoặc tròn ( ).', 'Cả ba loại ngoặc trên.'], a: 2 },
+      { id: 133, lesson: 7, level: 'Biết', q: 'Kiểu dữ liệu thời gian (Date/Time) mặc định được căn thẳng lề nào trong ô tính?', opts: ['Căn trái.', 'Căn phải.', 'Căn giữa.', 'Căn đều hai bên.'], a: 1 },
+      { id: 134, lesson: 7, level: 'Biết', q: 'Tổ hợp phím nào dùng để sao chép và dán ô tính chứa công thức?', opts: ['Ctrl + C và Ctrl + V.', 'Ctrl + A và Ctrl + S.', 'Ctrl + Z và Ctrl + X.', 'Ctrl + P và Ctrl + N.'], a: 0 },
+      { id: 135, lesson: 7, level: 'Biết', q: 'Dữ liệu dạng số (Number) mặc định căn lề nào trong ô tính?', opts: ['Căn trái.', 'Căn phải.', 'Căn giữa.', 'Không cố định.'], a: 1 },
+      { id: 136, lesson: 7, level: 'Hiểu', q: 'Khi nhập một công thức hợp lệ vào ô tính và nhấn Enter, ô tính sẽ hiển thị gì?', opts: ['Hiển thị nguyên văn công thức vừa gõ.', 'Hiển thị kết quả tính toán.', 'Hiển thị thông báo lỗi.', 'Hiển thị trống.'], a: 1 },
+      { id: 137, lesson: 7, level: 'Hiểu', q: 'Vì sao nên ưu tiên sử dụng địa chỉ ô (như =B4+C4) thay vì gõ trực tiếp số cố định (như =120+80) trong công thức?', opts: ['Vì gõ chữ nhanh hơn gõ số.', 'Vì khi dữ liệu trong các ô gốc thay đổi, kết quả sẽ tự động tính lại và cập nhật mà không cần sửa công thức.', 'Vì công thức dùng số cố định không chạy được.', 'Vì địa chỉ ô làm đẹp phông chữ hơn.'], a: 1 },
+      { id: 138, lesson: 7, level: 'Hiểu', q: 'Điều gì xảy ra nếu ta viết sai cú pháp của công thức trong bảng tính?', opts: ['Bảng tính tự động sửa cho đúng.', 'Ô tính sẽ báo lỗi.', 'Máy tính tự động khởi động lại.', 'Dữ liệu trong bảng biến mất hết.'], a: 1 },
+      { id: 139, lesson: 7, level: 'Hiểu', q: 'Khi sao chép công thức sang vị trí mới, địa chỉ các ô trong công thức có đặc điểm gì?', opts: ['Giữ nguyên không thay đổi.', 'Tự động điều chỉnh để giữ nguyên quan hệ vị trí tương đối so với ô chứa công thức.', 'Tự động biến thành số 0.', 'Bị xóa bỏ.'], a: 1 },
+      { id: 140, lesson: 7, level: 'Hiểu', q: 'Cách nhanh chóng để sao chép công thức từ một ô xuống các ô liền kề bên dưới bằng chuột là:', opts: ['Đưa con trỏ chuột vào góc dưới bên phải ô công thức (xuất hiện dấu + màu đen) rồi kéo thả chuột xuống.', 'Nháy đúp chuột vào giữa ô rồi kéo đi.', 'Nháy chuột vào tên cột rồi nhấn Delete.', 'Nhấn chuột phải vào tên trang tính.'], a: 0 },
+      { id: 141, lesson: 7, level: 'Hiểu', q: 'Công thức nào sau đây viết đúng cú pháp trong bảng tính Excel?', opts: ['5+10', '= (5 + 3) * 2', '= [5 + 3] x 2', '= {5 + 3} : 2'], a: 1 },
+      { id: 142, lesson: 7, level: 'Hiểu', q: 'Ô D4 chứa công thức =B4+C4. Khi sao chép công thức ở ô D4 xuống ô D5, công thức trong ô D5 sẽ tự động đổi thành gì?', opts: ['=B4+C4', '=B5+C5', '=C4+D4', '=B6+C6'], a: 1 },
+      { id: 143, lesson: 7, level: 'Vận dụng', q: 'Ở ô A1 chứa giá trị 10, ô B1 chứa giá trị 5. Nếu gõ vào ô C1 công thức =(A1+B1)*2 rồi nhấn Enter, kết quả hiển thị ở ô C1 là:', opts: ['20', '25', '30', '15'], a: 2 },
+      { id: 144, lesson: 7, level: 'Vận dụng', q: 'Trong bảng tính bán hàng, ô B2 ghi số lượng quyển vở là 4, ô C2 ghi đơn giá là 10000. Công thức nào ở ô D2 dùng để tính thành tiền (và tự động cập nhật nếu sửa số lượng)?', opts: ['=4*10000', '=B2*C2', 'B2*C2', '=B2xC2'], a: 1 },
+      { id: 145, lesson: 7, level: 'Vận dụng', q: 'Trong bảng điểm học sinh, ô B5 là điểm Toán (8), ô C5 là điểm Văn (7), ô D5 là điểm Anh (9). Công thức tính điểm trung bình 3 môn đúng cú pháp là:', opts: ['=B5+C5+D5/3', '=(B5+C5+D5)/3', '(B5+C5+D5)/3', '=[B5+C5+D5]:3'], a: 1 },
+      { id: 146, lesson: 7, level: 'Vận dụng', q: 'Ô C3 đang có công thức =A3*B3. Nếu em sao chép công thức từ ô C3 sang ô C6, công thức tại ô C6 sẽ là:', opts: ['=A3*B3', '=A6*B6', '=A4*B4', '=C3*B6'], a: 1 },
+      { id: 147, lesson: 7, level: 'Vận dụng', q: 'Trong ô A2 có giá trị 3, ô B2 có giá trị 2. Khi nhập công thức =A2^B2 vào ô C2, kết quả thu được là:', opts: ['5', '6', '9', '8'], a: 2 },
+      { id: 148, lesson: 7, level: 'Vận dụng', q: 'Bạn Nam nhập 10+20 vào ô A1 và nhấn Enter nhưng thấy ô A1 vẫn hiện nguyên chữ 10+20 chứ không ra kết quả 30. Lý do là gì?', opts: ['Nam chưa nhập dấu = ở đầu công thức.', 'Nam dùng sai dấu ngoặc tròn.', 'Excel không biết cộng hai số có 2 chữ số.', 'Nam chưa sao lưu bảng tính.'], a: 0 },
+      { id: 149, lesson: 7, level: 'Vận dụng', q: 'Khi em sửa giá trị ở ô B4 từ 100 thành 250, ô D4 chứa công thức =B4+C4 (với C4=50) sẽ hiển thị kết quả bao nhiêu?', opts: ['150', '250', '300', 'Báo lỗi vì dữ liệu bị đổi.'], a: 2 },
+      { id: 150, lesson: 7, level: 'Vận dụng', q: 'Trong bảng tính, bạn An cần áp dụng cùng một công thức =B2*C2 cho 50 dòng sản phẩm liên tiếp từ dòng 2 đến dòng 51. Cách làm nhanh và chính xác nhất là:', opts: ['Ngồi gõ lại công thức bằng tay cho từng dòng từ dòng 2 đến dòng 51.', 'Nhập công thức ở ô D2, sau đó đưa chuột vào góc dưới bên phải ô D2 (hiện dấu + đen) và kéo thả xuống ô D51.', 'Chép số lượng và đơn giá ra máy tính bỏ túi bấm từng dòng.', 'Đổi tên các cột thành chữ thường.'], a: 1 }
+    ];
+
+    const app = {
+      history: [],
+      currentQuiz: [],
+      currentScope: 'all',
+      currentSignature: '',
+      userAnswers: {},
+      timerInterval: null,
+      elapsedSeconds: 0,
+      currentReviewData: null,
+      currentReviewFilter: 'all',
+      activeQuestionIdx: 0,
+      activeReviewIdx: 0,
+      modalAction: null,
+
+      init() {
+        this.loadHistory();
+        this.renderHome();
+      },
+
+      loadHistory() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          this.history = raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          this.history = [];
+        }
+      },
+
+      saveHistory() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(this.history));
+        } catch (e) {
+          // ignore storage quota errors
+        }
+      },
+
+      shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      },
+
+      formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      },
+
+      getLevelBadgeClass(level) {
+        if (level === 'Biết') return 'bg-sky-50 text-sky-700 border-sky-200';
+        if (level === 'Hiểu') return 'bg-amber-50 text-amber-700 border-amber-200';
+        return 'bg-purple-50 text-purple-700 border-purple-200';
+      },
+
+      showView(viewId) {
+        ['view-home', 'view-quiz', 'view-result'].forEach(id => {
+          document.getElementById(id).classList.add('hidden');
+        });
+        document.getElementById(viewId).classList.remove('hidden');
+
+        const isQuiz = viewId === 'view-quiz';
+        document.getElementById('header-timer').classList.toggle('hidden', !isQuiz);
+        document.getElementById('header-timer').classList.toggle('flex', isQuiz);
+        document.getElementById('btn-back-home').classList.toggle('hidden', viewId === 'view-home');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      showModal(title, message, onConfirm, showCancel = true) {
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-message').textContent = message;
+        document.getElementById('modal-cancel-btn').classList.toggle('hidden', !showCancel);
+        this.modalAction = onConfirm;
+        const confirmBtn = document.getElementById('modal-confirm-btn');
+        confirmBtn.onclick = () => {
+          const fn = this.modalAction;
+          this.closeModal();
+          if (typeof fn === 'function') fn();
+        };
+        document.getElementById('app-modal').classList.remove('hidden');
+      },
+
+      closeModal() {
+        document.getElementById('app-modal').classList.add('hidden');
+        this.modalAction = null;
+      },
+
+      goHome() {
+        this.stopTimer();
+        this.renderHome();
+        this.showView('view-home');
+      },
+
+      confirmExitQuiz() {
+        const isQuiz = !document.getElementById('view-quiz').classList.contains('hidden');
+        if (!isQuiz) {
+          this.goHome();
+          return;
+        }
+        this.showModal(
+          'Thoát bài làm?',
+          'Bài làm hiện tại chưa được nộp. Nếu quay về trang chủ, tiến độ của đợt làm này sẽ không được lưu.',
+          () => this.goHome()
+        );
+      },
+
+      confirmClearHistory() {
+        if (this.history.length === 0) return;
+        this.showModal(
+          'Xóa toàn bộ lịch sử?',
+          'Tất cả các đợt làm bài đã lưu sẽ bị xóa. Bạn chắc chắn muốn tiếp tục?',
+          () => {
+            this.history = [];
+            this.saveHistory();
+            this.renderHome();
+          }
+        );
+      },
+
+      renderHome() {
+        document.getElementById('home-attempt-count').textContent = this.history.length;
+        const tbody = document.getElementById('history-table-body');
+        const empty = document.getElementById('history-empty-state');
+        tbody.innerHTML = '';
+
+        if (this.history.length === 0) {
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        // newest first
+        [...this.history].reverse().forEach((rec, rIdx) => {
+          const realIdx = this.history.length - 1 - rIdx;
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-blue-50/40 transition-colors';
+          const scoreColor = rec.score >= 8 ? 'text-emerald-700 bg-emerald-50' : (rec.score >= 5 ? 'text-brand-primary bg-blue-50' : 'text-rose-700 bg-rose-50');
+          tr.innerHTML = `
+            <td class="py-3.5 px-4 font-bold text-brand-dark">#${rec.attemptNumber}</td>
+            <td class="py-3.5 px-4 text-slate-700 font-medium">${rec.scopeLabel}</td>
+            <td class="py-3.5 px-4 text-slate-500 text-xs">${rec.dateStr}</td>
+            <td class="py-3.5 px-4 text-center text-slate-600 font-medium">${this.formatTime(rec.durationSec)}</td>
+            <td class="py-3.5 px-4 text-center">
+              <span class="font-semibold text-emerald-700">${rec.correct}</span>/<span class="text-slate-500">${rec.total}</span>
+            </td>
+            <td class="py-3.5 px-4 text-center">
+              <span class="inline-block px-2.5 py-1 rounded-lg font-extrabold text-xs ${scoreColor}">${rec.score.toFixed(2)}</span>
+            </td>
+            <td class="py-3.5 px-4 text-right">
+              <button
+                onclick="app.reviewHistoryItem(${realIdx})"
+                class="text-xs font-bold text-brand-primary bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-1.5 rounded-lg transition-all whitespace-nowrap"
+              >
+                Xem lại bài làm
+              </button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      },
+
+      generateQuizItems(scope) {
+        const usedSignatures = new Set(this.history.map(h => h.signature));
+        let selectedQuestions = [];
+        let signature = '';
+
+        if (scope === 'all') {
+          // Bốc cân đối 40 câu từ 7 bài (mỗi bài 5-6 câu) và đảm bảo không trùng đề cũ
+          for (let attempt = 0; attempt < 50; attempt++) {
+            const pool = [];
+            const lessons = [1, 2, 3, 4, 5, 6, 7];
+            // 5 lessons get 6 questions, 2 lessons get 5 questions => 40 total
+            const shuffledLessons = this.shuffle(lessons);
+            const sixSet = new Set(shuffledLessons.slice(0, 5));
+
+            lessons.forEach(l => {
+              const lessonQs = this.shuffle(QUESTION_BANK.filter(q => q.lesson === l));
+              const take = sixSet.has(l) ? 6 : 5;
+              pool.push(...lessonQs.slice(0, take));
+            });
+
+            selectedQuestions = this.shuffle(pool);
+            signature = selectedQuestions.map(q => q.id).sort((a, b) => a - b).join('-');
+            if (!usedSignatures.has(signature)) break;
+          }
+        } else {
+          const lessonNum = parseInt(scope, 10);
+          const lessonQs = QUESTION_BANK.filter(q => q.lesson === lessonNum);
+          for (let attempt = 0; attempt < 20; attempt++) {
+            selectedQuestions = this.shuffle(lessonQs);
+            signature = `L${lessonNum}:` + selectedQuestions.map(q => q.id).join('-');
+            if (!usedSignatures.has(signature)) break;
+          }
+        }
+
+        // Hoán đổi vị trí đáp án A, B, C, D cho từng câu
+        const items = selectedQuestions.map(q => {
+          const indexedOpts = q.opts.map((text, idx) => ({ text, isCorrect: idx === q.a }));
+          const shuffledOpts = this.shuffle(indexedOpts);
+          const correctIndex = shuffledOpts.findIndex(o => o.isCorrect);
+          return {
+            id: q.id,
+            lesson: q.lesson,
+            level: q.level,
+            q: q.q,
+            options: shuffledOpts.map(o => o.text),
+            correctIndex
+          };
+        });
+
+        return { items, signature };
+      },
+
+      startNewQuiz() {
+        const selectEl = document.getElementById('lesson-select');
+        const scope = selectEl ? selectEl.value : 'all';
+        this.currentScope = scope;
+
+        const { items, signature } = this.generateQuizItems(scope);
+        this.currentQuiz = items;
+        this.currentSignature = signature;
+        this.userAnswers = {};
+        this.elapsedSeconds = 0;
+        this.activeQuestionIdx = 0;
+
+        const attemptNumber = this.history.length + 1;
+        const scopeLabel = scope === 'all' ? 'Tất cả 7 bài (40 câu)' : LESSON_NAMES[parseInt(scope, 10)];
+
+        document.getElementById('quiz-title-label').textContent = `Đợt #${attemptNumber} • ${scopeLabel}`;
+        document.getElementById('quiz-total-count').textContent = items.length;
+        document.getElementById('nav-total-count').textContent = items.length;
+        document.getElementById('bottom-total-count').textContent = items.length;
+
+        this.renderQuiz();
+        this.showView('view-quiz');
+        this.startTimer();
+      },
+
+      startTimer() {
+        this.stopTimer();
+        document.getElementById('timer-display').textContent = this.formatTime(this.elapsedSeconds);
+        this.timerInterval = setInterval(() => {
+          this.elapsedSeconds++;
+          document.getElementById('timer-display').textContent = this.formatTime(this.elapsedSeconds);
+        }, 1000);
+      },
+
+      stopTimer() {
+        if (this.timerInterval) {
+          clearInterval(this.timerInterval);
+          this.timerInterval = null;
+        }
+      },
+
+      renderQuiz() {
+        const container = document.getElementById('questions-container');
+        const navGrid = document.getElementById('question-nav-grid');
+        container.innerHTML = '';
+        navGrid.innerHTML = '';
+
+        this.currentQuiz.forEach((item, idx) => {
+          // Question Card
+          const card = document.createElement('div');
+          card.id = `question-card-${idx}`;
+          card.className = 'bg-white rounded-2xl p-5 sm:p-6 card-shadow border border-slate-100 scroll-mt-24';
+
+          const optionsHtml = item.options.map((optText, optIdx) => `
+            <button
+              type="button"
+              id="opt-${idx}-${optIdx}"
+              onclick="app.selectOption(${idx}, ${optIdx})"
+              class="option-btn w-full text-left flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-sm sm:text-[15px]"
+            >
+              <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 opt-letter">
+                ${LETTERS[optIdx]}
+              </span>
+              <span class="leading-relaxed">${optText}</span>
+            </button>
+          `).join('');
+
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="bg-brand-dark text-white text-xs font-bold px-2.5 py-1 rounded-lg">
+                Câu ${idx + 1}
+              </span>
+              <span class="bg-slate-100 text-slate-700 text-xs font-semibold px-2.5 py-1 rounded-lg">
+                ${LESSON_NAMES[item.lesson]}
+              </span>
+              <span class="border text-xs font-semibold px-2.5 py-1 rounded-lg ${this.getLevelBadgeClass(item.level)}">
+                ${item.level}
+              </span>
+            </div>
+            <p class="font-semibold text-slate-800 text-base leading-relaxed mb-4">
+              ${item.q}
+            </p>
+            <div class="space-y-2.5">
+              ${optionsHtml}
+            </div>
+          `;
+          container.appendChild(card);
+
+          // Navigator Button
+          const navBtn = document.createElement('button');
+          navBtn.type = 'button';
+          navBtn.id = `nav-btn-${idx}`;
+          navBtn.textContent = idx + 1;
+          navBtn.className = 'h-9 rounded-lg border border-slate-200 bg-white text-slate-600 font-semibold text-xs hover:border-brand-primary transition-all';
+          navBtn.onclick = () => {
+            this.setActiveQuestion(idx);
+            document.getElementById(`question-card-${idx}`).scrollIntoView({ behavior: 'smooth', block: 'start' });
+          };
+          navGrid.appendChild(navBtn);
+        });
+
+        this.setActiveQuestion(0);
+        this.updateProgressUI();
+      },
+
+      setActiveQuestion(idx) {
+        this.activeQuestionIdx = idx;
+        this.currentQuiz.forEach((_, i) => {
+          const navBtn = document.getElementById(`nav-btn-${i}`);
+          if (!navBtn) return;
+          if (i === idx) {
+            navBtn.classList.add('ring-2', 'ring-blue-400', 'border-brand-primary');
+          } else {
+            navBtn.classList.remove('ring-2', 'ring-blue-400');
+            if (this.userAnswers[i] === undefined) {
+              navBtn.classList.remove('border-brand-primary');
+            }
+          }
+        });
+      },
+
+      selectOption(qIdx, optIdx) {
+        this.userAnswers[qIdx] = optIdx;
+        this.setActiveQuestion(qIdx);
+
+        for (let i = 0; i < 4; i++) {
+          const btn = document.getElementById(`opt-${qIdx}-${i}`);
+          const letter = btn.querySelector('.opt-letter');
+          if (i === optIdx) {
+            btn.classList.add('option-selected');
+            letter.classList.remove('bg-slate-100', 'text-slate-700');
+            letter.classList.add('bg-brand-primary', 'text-white');
+          } else {
+            btn.classList.remove('option-selected');
+            letter.classList.add('bg-slate-100', 'text-slate-700');
+            letter.classList.remove('bg-brand-primary', 'text-white');
+          }
+        }
+
+        const navBtn = document.getElementById(`nav-btn-${qIdx}`);
+        navBtn.classList.remove('bg-white', 'text-slate-600', 'border-slate-200');
+        navBtn.classList.add('bg-brand-primary', 'text-white', 'border-brand-primary');
+
+        this.updateProgressUI();
+      },
+
+      updateProgressUI() {
+        const answered = Object.keys(this.userAnswers).length;
+        const total = this.currentQuiz.length || 1;
+        const pct = Math.round((answered / total) * 100);
+        document.getElementById('answered-count').textContent = answered;
+        document.getElementById('nav-answered-count').textContent = answered;
+        document.getElementById('bottom-answered-count').textContent = answered;
+        document.getElementById('progress-bar').style.width = `${pct}%`;
+      },
+
+      confirmSubmit() {
+        const total = this.currentQuiz.length;
+        const answered = Object.keys(this.userAnswers).length;
+        const unanswered = total - answered;
+
+        if (unanswered > 0) {
+          this.showModal(
+            'Nộp bài ngay?',
+            `Bạn còn ${unanswered} câu chưa trả lời. Các câu bỏ trống sẽ tính là sai. Bạn có muốn nộp bài và chấm điểm luôn không?`,
+            () => this.submitQuiz()
+          );
+        } else {
+          this.submitQuiz();
+        }
+      },
+
+      submitQuiz() {
+        this.stopTimer();
+        const total = this.currentQuiz.length;
+        let correctCount = 0;
+
+        this.currentQuiz.forEach((item, idx) => {
+          if (this.userAnswers[idx] === item.correctIndex) correctCount++;
+        });
+
+        const score = total > 0 ? (correctCount / total) * 10 : 0;
+        const now = new Date();
+        const dateStr = now.toLocaleString('vi-VN', {
+          day: '2-digit', month: '2-digit', year: 'numeric',
+          hour: '2-digit', minute: '2-digit'
+        });
+        const scopeLabel = this.currentScope === 'all' ? 'Tất cả 7 bài (40 câu)' : LESSON_NAMES[parseInt(this.currentScope, 10)];
+
+        const record = {
+          attemptNumber: this.history.length + 1,
+          scope: this.currentScope,
+          scopeLabel,
+          signature: this.currentSignature,
+          dateStr,
+          durationSec: this.elapsedSeconds,
+          total,
+          correct: correctCount,
+          score,
+          quizItems: this.currentQuiz,
+          answersMap: { ...this.userAnswers }
+        };
+
+        this.history.push(record);
+        this.saveHistory();
+        this.showResultView(record);
+      },
+
+      reviewHistoryItem(index) {
+        const record = this.history[index];
+        if (!record) return;
+        this.showResultView(record);
+      },
+
+      showResultView(record) {
+        const { attemptNumber, scopeLabel, durationSec, total, correct, score, quizItems, answersMap } = record;
+        const wrong = total - correct;
+
+        document.getElementById('result-quiz-label').textContent = `Kết quả đợt #${attemptNumber} • ${scopeLabel}`;
+        document.getElementById('result-score').textContent = score.toFixed(2);
+        document.getElementById('result-correct').textContent = correct;
+        document.getElementById('result-wrong').textContent = wrong;
+        document.getElementById('result-time').textContent = this.formatTime(durationSec);
+
+        // Thống kê theo mức độ Biết / Hiểu / Vận dụng
+        const levels = ['Biết', 'Hiểu', 'Vận dụng'];
+        const levelStats = { 'Biết': { c: 0, t: 0 }, 'Hiểu': { c: 0, t: 0 }, 'Vận dụng': { c: 0, t: 0 } };
+        quizItems.forEach((item, idx) => {
+          if (!levelStats[item.level]) return;
+          levelStats[item.level].t++;
+          if (answersMap[idx] === item.correctIndex) levelStats[item.level].c++;
+        });
+
+        const statsContainer = document.getElementById('result-level-stats');
+        statsContainer.innerHTML = levels.map(lv => {
+          const st = levelStats[lv];
+          const pct = st.t > 0 ? Math.round((st.c / st.t) * 100) : 0;
+          const barColor = lv === 'Biết' ? 'bg-sky-500' : (lv === 'Hiểu' ? 'bg-amber-500' : 'bg-purple-500');
+          return `
+            <div class="bg-slate-50 border border-slate-100 rounded-xl p-3.5">
+              <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                <span class="text-slate-700">${lv}</span>
+                <span class="text-brand-dark">${st.c}/${st.t} (${pct}%)</span>
+              </div>
+              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full ${barColor} rounded-full" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Lưu dữ liệu đang xem lại
+        this.currentReviewData = { quizItems, answersMap, total };
+        this.activeReviewIdx = 0;
+
+        document.getElementById('filter-all-count').textContent = total;
+        document.getElementById('filter-wrong-count').textContent = wrong;
+        document.getElementById('review-nav-correct').textContent = correct;
+        document.getElementById('review-nav-total').textContent = total;
+
+        this.renderReviewNavGrid();
+        this.setReviewFilter('all');
+        this.showView('view-result');
+      },
+
+      renderReviewNavGrid() {
+        const navGrid = document.getElementById('review-nav-grid');
+        if (!navGrid || !this.currentReviewData) return;
+        navGrid.innerHTML = '';
+        const { quizItems, answersMap } = this.currentReviewData;
+
+        quizItems.forEach((item, idx) => {
+          const isCorrect = answersMap[idx] === item.correctIndex;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.id = `review-nav-btn-${idx}`;
+          btn.textContent = idx + 1;
+          btn.className = isCorrect
+            ? 'h-9 rounded-lg font-bold text-xs bg-emerald-500 text-white hover:bg-emerald-600 transition-all'
+            : 'h-9 rounded-lg font-bold text-xs bg-rose-500 text-white hover:bg-rose-600 transition-all';
+          btn.onclick = () => {
+            if (this.currentReviewFilter === 'wrong' && isCorrect) {
+              this.setReviewFilter('all');
+            }
+            this.setActiveReviewQuestion(idx);
+            const card = document.getElementById(`review-card-${idx}`);
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          };
+          navGrid.appendChild(btn);
+        });
+        this.setActiveReviewQuestion(this.activeReviewIdx);
+      },
+
+      setActiveReviewQuestion(idx) {
+        this.activeReviewIdx = idx;
+        if (!this.currentReviewData) return;
+        this.currentReviewData.quizItems.forEach((_, i) => {
+          const btn = document.getElementById(`review-nav-btn-${i}`);
+          if (!btn) return;
+          if (i === idx) {
+            btn.classList.add('ring-2', 'ring-brand-primary', 'ring-offset-1');
+          } else {
+            btn.classList.remove('ring-2', 'ring-brand-primary', 'ring-offset-1');
+          }
+        });
+      },
+
+      setReviewFilter(filter) {
+        this.currentReviewFilter = filter;
+        const btnAll = document.getElementById('btn-filter-all');
+        const btnWrong = document.getElementById('btn-filter-wrong');
+
+        if (filter === 'all') {
+          btnAll.className = 'px-4 py-2 rounded-xl text-xs font-bold border border-brand-primary bg-brand-primary text-white transition-all shadow-sm';
+          btnWrong.className = 'px-4 py-2 rounded-xl text-xs font-bold border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition-all';
+          document.getElementById('review-heading-label').textContent = 'Xem lại chi tiết tất cả câu hỏi';
+        } else {
+          btnAll.className = 'px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all';
+          btnWrong.className = 'px-4 py-2 rounded-xl text-xs font-bold border border-rose-600 bg-rose-600 text-white transition-all shadow-sm';
+          document.getElementById('review-heading-label').textContent = 'Danh sách các câu làm sai / bỏ trống';
+        }
+
+        this.renderReviewCards();
+      },
+
+      renderReviewCards() {
+        const container = document.getElementById('review-container');
+        if (!container || !this.currentReviewData) return;
+        container.innerHTML = '';
+
+        const { quizItems, answersMap } = this.currentReviewData;
+        let renderedCount = 0;
+
+        quizItems.forEach((item, idx) => {
+          const userAns = answersMap[idx];
+          const isCorrect = userAns === item.correctIndex;
+          if (this.currentReviewFilter === 'wrong' && isCorrect) return;
+          renderedCount++;
+
+          const borderClass = isCorrect
+            ? 'border-emerald-200 bg-emerald-50/30'
+            : 'border-rose-200 bg-rose-50/30';
+          const statusBadge = isCorrect
+            ? '<span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-lg">Đúng</span>'
+            : (userAns === undefined
+                ? '<span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-lg">Bỏ trống</span>'
+                : '<span class="bg-rose-100 text-rose-700 text-xs font-bold px-2.5 py-1 rounded-lg">Sai</span>');
+
+          const optionsHtml = item.options.map((optText, optIdx) => {
+            let cls = 'border-slate-200 bg-white text-slate-600';
+            let letterCls = 'bg-slate-100 text-slate-600';
+            let tag = '';
+
+            if (optIdx === item.correctIndex) {
+              cls = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold';
+              letterCls = 'bg-emerald-500 text-white';
+              tag = '<span class="ml-auto text-[11px] font-bold text-emerald-700 whitespace-nowrap">Đáp án đúng</span>';
+            } else if (optIdx === userAns && !isCorrect) {
+              cls = 'border-rose-400 bg-rose-50 text-rose-900';
+              letterCls = 'bg-rose-500 text-white';
+              tag = '<span class="ml-auto text-[11px] font-bold text-rose-700 whitespace-nowrap">Bạn chọn</span>';
+            }
+
+            return `
+              <div class="flex items-start gap-3 p-3 rounded-xl border text-sm ${cls}">
+                <span class="w-6 h-6 rounded-md font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 ${letterCls}">
+                  ${LETTERS[optIdx]}
+                </span>
+                <span class="leading-relaxed">${optText}</span>
+                ${tag}
+              </div>
+            `;
+          }).join('');
+
+          const card = document.createElement('div');
+          card.id = `review-card-${idx}`;
+          card.className = `rounded-2xl p-5 border scroll-mt-24 ${borderClass}`;
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="bg-brand-dark text-white text-xs font-bold px-2.5 py-1 rounded-lg">Câu ${idx + 1}</span>
+              ${statusBadge}
+              <span class="bg-white border border-slate-200 text-slate-700 text-xs font-semibold px-2.5 py-1 rounded-lg">
+                ${LESSON_NAMES[item.lesson]}
+              </span>
+              <span class="border text-xs font-semibold px-2.5 py-1 rounded-lg ${this.getLevelBadgeClass(item.level)}">
+                ${item.level}
+              </span>
+            </div>
+            <p class="font-semibold text-slate-800 text-[15px] leading-relaxed mb-3">${item.q}</p>
+            <div class="space-y-2">${optionsHtml}</div>
+          `;
+          container.appendChild(card);
+        });
+
+        if (renderedCount === 0) {
+          container.innerHTML = `
+            <div class="text-center py-10 text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-2xl">
+              <p class="font-bold text-base">Xuất sắc! Bạn không làm sai câu nào trong đợt này.</p>
+            </div>
+          `;
+        }
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => app.init());
+  </script>
+</body>
+</html>
